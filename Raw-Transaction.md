@@ -250,7 +250,7 @@ let json = {
   "signarture": "",
 }
 ```
-#### RLP encoded data //++TODO
+#### RLP encoded data
 - RLP data 順序: [sourceCurrency, sourceAmount, targetCurrency, targetAmount, transactionType, timestamp, signarture]
 ```
   f8            b4          a0                1234567.......F  94               1234567.......F  a0                1234567.......F   94               1234567.......F  a0                1234567.......F   f9
@@ -344,7 +344,7 @@ let json = {
   "signarture": "",
 }
 ```
-#### RLP encoded data //++TODO
+#### RLP encoded data
 - RLP data 順序: [transactionType, txHash, signarture]
 ```
   f8            64          82                0001             a0                1234567.......F  f9
