@@ -4,6 +4,7 @@
 
 - `npx create-next-app@12 src --use-npm`
 - `cd src`
+- `npm run dev`
 
 #### Tailwind CSS
 
