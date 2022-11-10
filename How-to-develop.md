@@ -2,8 +2,8 @@
 
 #### Next.js
 
-- `npx create-next-app@12 <src> --use-npm`
-- `cd <src>`
+- `npx create-next-app@12 src --use-npm`
+- `cd src`
 
 #### Tailwind CSS
 
