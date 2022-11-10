@@ -65,4 +65,4 @@ import '../styles/globals.css';
     3. 連接錢包的 state 寫在`./hooks/contexts/`
     4. Context Provider 放到 `./pages/_app.js`
     5. 在`./pages/index.js`結合連接錢包的按鈕跟功能
-   - 若多個分頁都需連接錢包，就創建`./components/Wallet/`將連接錢包的按鈕跟功能再拆出來放進去，以利維護
+   - 若多個分頁都需連接錢包，就創建`./components/Wallet/`將連接錢包的按鈕跟功能放進去，其他分頁就不需要重複寫一樣的東西，以利維護
