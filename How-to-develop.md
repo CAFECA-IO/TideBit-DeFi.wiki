@@ -2,7 +2,7 @@
 
 #### Next.js
 
-- `npx create-next-app@12 src --use-npm`
+- `npx create-next-app src --use-npm`
 - `cd src`
 - `npm run dev`
 
