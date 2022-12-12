@@ -23,13 +23,16 @@
 - 委託單狀態
 
 ## Use Cases
-### 行為：用戶入金
+### 行為: 用戶入金
 - 成功事件: userDeposit(address, currency, amount)
 - 狀態變更: 系統資金池 -amount
 - 狀態變更: 用戶資金池 +amount
 
-- 失敗事件: -
-### 行為：委託交易
+- 失敗事件: userDepositFail
+
+### 行為: 委託現貨交易
 - 成功事件: userPlaceOrder(address, orderDetail)
 - 狀態變更: 用戶資金池 -orderDetail.amount
 - 狀態變更: 新建委託單委託資金 +orderDetail.amount
+
+- 失敗事件: （無）
