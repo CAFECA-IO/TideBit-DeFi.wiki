@@ -1,8 +1,12 @@
----
+# tag:
+- name: users
+  - description: Secured login-user-only calls
+- name: market
+  - description: public market data
 ## API settings
 - openapi: 3.0.0
 - info:
-  - title: Simple Inventory API
+  - title: TideBit-DeFi API
   - description: This is a simple API
   - contact:
     - email: emily.liang@mermer.cc
@@ -14,180 +18,435 @@
 - url: https://virtserver.swaggerhub.com/TzuHanLiang/TideBit-DeFi/1.0.0
 - description: SwaggerHub API Auto Mocking
 - edit: https://app.swaggerhub.com/apis/TzuHanLiang/TideBit-DeFi/1.0.0
-# tags:
-## users
-- name: users
-  - description: Secured login-user-only calls
-## market
-- name: market
-  - description: public market data
-# paths:
-## market
-### /tickers
+## 統一的Response格式
+```json
+{
+  "powerby": "TideBit-DeFi API v1.0.0",
+  "success": true,
+  "code": "00000000",
+  "message": "Human-readable medium",
+  "payload": {}
+}
 ```
-  /tickers:
-    get:
-      tags:
-      - market
-      summary: available tickers
-      description: |
-        By passing in the appropriate options, you can search for
-        available tickers in the system
-      operationId: tickers
-      parameters:
-      - name: limit
-        in: query
-        description: maximum number of ticker linegraph data array length
-        required: true
-        style: form
-        explode: true
-        schema:
-          maximum: 50
-          minimum: 0
-          type: integer
-          format: int32
-          default: 50
-      - name: timespan
-        in: query
-        description: timespan of ticker linegraph data array
-        required: true
-        style: form
-        explode: true
-        schema:
-          type: string
-          format: string
-          default: 1m
-        example: 1m/3m/5m/15m/30m/1H/4H/12H/1D
-      responses:
-        "200":
-          description: list available tickers
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/TickerData'
-        "400":
-          description: bad input parameter
+## listTickers
+### tag
+- market
+### HTTP Request
+```json
+GET /api/tickers
 ```
-###  /candlesticks
+### parameters:
+#### limit
+- name: limit
+- in: query
+- description: maximum number of ticker linegraph data array length
+- required: true
+- style: form
+- explode: true
+- schema:
+  - maximum: 50
+  - minimum: 0
+  - type: integer
+  - format: int32
+  - default: 50
+#### timespan
+- name: timespan
+- in: query
+- description: timespan of ticker linegraph data array
+- required: true
+- style: form
+- explode: true
+- schema:
+  - type: string
+  - format: string
+  - default: 1m
+- example: 1m/3m/5m/15m/30m/1H/4H/12H/1D
+
+### Request Example
+list available tickers
 ```
-  /candlesticks:
-    get:
-      tags:
-      - market
-      summary: ticker's candlestick data
-      description: |
-        By passing in the appropriate options, you can search for
-        available ticker's candlestick data in the system
-      operationId: candlestickData
-      parameters:
-      - name: limit
-        in: query
-        description: maximum length of candlestick data
-        required: true
-        style: form
-        explode: true
-        schema:
-          maximum: 50
-          minimum: 0
-          type: integer
-          format: int32
-          default: 50
-      - name: timespan
-        in: query
-        description: timespan of candlestick data
-        required: true
-        style: form
-        explode: true
-        schema:
-          type: string
-          format: string
-          default: 1m
-        example: 1m/3m/5m/15m/30m/1H/4H/12H/1D
-      responses:
-        "200":
-          description: list ticker's candlestick data
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/CandlestickData'
-        "400":
-          description: bad input parameter
+GET /api/tickers?limit=50&timespan=1m
 ```
-###  /deposits-currency:
-```  
-  /deposits-currency:
-    get:
-      tags:
-      - market
-      summary: available deposits currency
-      description: |
-        By passing in the appropriate options, you can search for
-        available deposits currency in the system
-      operationId: depositCurrency
-      parameters:
-      - name: limit
-        in: query
-        description: maximum number of currency
-        required: true
-        style: form
-        explode: true
-        schema:
-          maximum: 50
-          minimum: 0
-          type: integer
-          format: int32
-          default: 50
-      responses:
-        "200":
-          description: list available deposits currency
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Cryptocurrency'
-        "400":
-          description: bad input parameter
+### Response
+- responses:
+  - "200":
+    - powerby : "TideBit-DeFi api 1.0.0",
+    - success: true
+    - code: 00000000
+    - message: list available tickers
+    - payload:
+      - application/json:
+        - schema:
+          - type: array
+          - items:
+            - $ref: '#/components/schemas/TickerData'
+  - "400":
+    - powerby : "TideBit-DeFi api 1.0.0",
+    - success: false
+    - code: 09000000
+    - message: bad input parameter
+    - payload: 
+#### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": "list available tickers",
+    "payload": [
+  {
+    "currency": "ETH",
+    "chain": "1",
+    "star": false,
+    "starred": false,
+    "price": 1620.74,
+    "priceChange": 71.52,
+    "fluctuating": 4.46,
+    "tradingVolume": 281819.863048,
+    "tokenImg": "/elements/group_2371.svg",
+    "upOrDown": "UP",
+    "lineGraphProps": {
+      "dataArray": [
+        1620.74,
+        1620.67,
+        1544.09,
+        1589.73,
+        1575.12,
+        1578.42,
+        1611.41,
+        1584.61,
+        1588.98,
+        1575.46
+      ],
+      "strokeColor": [
+        "#17BF88",
+        "#E86D6D",
+        "#E86D6D",
+        "#17BF88",
+        "#E86D6D",
+        "#17BF88",
+        "#17BF88",
+        "#E86D6D",
+        "#17BF88",
+        "#E86D6D"
+      ],
+      "lineGraphWidth": "170",
+      "lineGraphWidthMobile": "140"
+    }
+  },
+  ...
+]
+}
 ```
-###  /withdraws-currency
-```  
-  /withdraws-currency:
-    get:
-      tags:
-      - market
-      summary: available withdraws currency
-      description: |
-        By passing in the appropriate options, you can search for
-        available deposits currency in the system
-      operationId: withdrawCurrency
-      parameters:
-      - name: limit
-        in: query
-        description: maximum number of currency
-        required: true
-        style: form
-        explode: true
-        schema:
-          maximum: 50
-          minimum: 0
-          type: integer
-          format: int32
-          default: 50
-      responses:
-        "200":
-          description: list available withdraws currency
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: '#/components/schemas/Cryptocurrency'
-        "400":
-          description: bad input parameter
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "09000000",
+    "message": "bad input parameterr",
+    "payload": {}
+}
+```
+
+## getCandlestickData
+### tag
+- market
+### HTTP Request
+```json
+GET /api/candlesticks/[ticker]
+```
+### parameters:
+#### limit
+- name: limit
+- in: query
+- description: maximum number of ticker linegraph data array length
+- required: true
+- style: form
+- explode: true
+- schema:
+  - maximum: 50
+  - minimum: 0
+  - type: integer
+  - format: int32
+  - default: 50
+#### timespan
+- name: timespan
+- in: query
+- description: timespan of ticker linegraph data array
+- required: true
+- style: form
+- explode: true
+- schema:
+  - type: string
+  - format: string
+  - default: 1m
+- example: 1m/3m/5m/15m/30m/1H/4H/12H/1D
+
+### Request Example
+get Candlestick Data
+```
+GET /api/candlesticks/eth?limit=50&timespan=1m
+```
+### Response
+- responses:
+  - "200":
+    - powerby : "TideBit-DeFi api 1.0.0",
+    - success: true
+    - code: 00000000
+    - message: candlestick data
+    - payload:
+      - application/json:
+        - schema:
+          - type: array
+          - items:
+            - $ref: '#/components/schemas/CandlestickData'
+  - "400":
+    - powerby : "TideBit-DeFi api 1.0.0",
+    - success: false
+    - code: 09000000
+    - message: bad input parameter
+    - payload: 
+#### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": "list available tickers",
+    "payload": [
+  {
+    "x": "Tue Mar 14 2023 16:45:17 GMT+0800 (China Standard Time)",
+    "y": [
+      1620.74,
+      1620.67,
+      1544.09,
+      1589.73
+    ]
+  },
+  ...
+]
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "09000000",
+    "message": "bad input parameterr",
+    "payload": {}
+}
+```
+
+## listDepositCryptocurrencies
+### tag
+- market
+### HTTP Request
+```json
+GET /api/deposits-currency
+```
+
+### Request Example
+list Deposit Cryptocurrencies
+```
+GET /api/deposits-currency
+```
+### Response
+- responses:
+  - "200":
+    - powerby : "TideBit-DeFi api 1.0.0",
+    - success: true
+    - code: 00000000
+    - message: deposit cryptocurrencies
+    - payload:
+      - application/json:
+        - schema:
+          - type: array
+          - items:
+            - $ref: '#/components/schemas/Cryptocurrency'
+  - "400":
+    - powerby : "TideBit-DeFi api 1.0.0",
+    - success: false
+    - code: 01000000
+    - message: internal server error
+    - payload: 
+#### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": "list deposit cryptocurrencies",
+    "payload": [
+  {
+    "id": "ETH",
+    "symbol": "ETH",
+    "name": "Ethereum",
+    "icon": "/elements/group_2371.svg",
+    "decimals": 18,
+    "contract": "0x",
+    "fee": 0
+  },
+  ...
+]
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "01000000",
+    "message": "internal server error",
+    "payload": {}
+}
+```
+
+## listWithdrawCryptocurrencies
+### tag
+- market
+### HTTP Request
+```json
+GET /api/withdraws-currency
+```
+
+### Request Example
+list Withdraw Cryptocurrencies
+```
+GET /api/withdraws-currency
+```
+### Response
+- responses:
+  - "200":
+    - powerby : "TideBit-DeFi api 1.0.0",
+    - success: true
+    - code: 00000000
+    - message: withdraw cryptocurrencies
+    - payload:
+      - application/json:
+        - schema:
+          - type: array
+          - items:
+            - $ref: '#/components/schemas/Cryptocurrency'
+  - "400":
+    - powerby : "TideBit-DeFi api 1.0.0",
+    - success: false
+    - code: 01000000
+    - message: internal server error
+    - payload: 
+#### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": "list withdraw cryptocurrencies",
+    "payload": [
+  {
+    "id": "ETH",
+    "symbol": "ETH",
+    "name": "Ethereum",
+    "icon": "/elements/group_2371.svg",
+    "decimals": 18,
+    "contract": "0x",
+    "fee": 0
+  },
+  ...
+]
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "01000000",
+    "message": "internal server error",
+    "payload": {}
+}
+```
+
+## listUserDespositHistories
+### tag
+- users
+### HTTP Request
+```json
+GET /api/deposit
+```
+### Parameters
+#### limit
+- name: limit
+- in: query
+- description: maximum number of ticker linegraph data array length
+- required: true
+- style: form
+- explode: true
+- schema:
+  - maximum: 50
+  - minimum: 0
+  - type: integer
+  - format: int32
+  - default: 50
+### Request Example
+list User Desposit Histories
+```
+GET /api/deposit?limit=100
+```
+### Response
+- responses:
+  - "200":
+    - powerby : "TideBit-DeFi api 1.0.0",
+    - success: true
+    - code: 00000000
+    - message: list User Desposit Histories
+    - payload:
+      - application/json:
+        - schema:
+          - type: array
+          - items:
+            - $ref: '#/components/schemas/AcceptedDepositOrder'
+  - "400":
+    - powerby : "TideBit-DeFi api 1.0.0",
+    - success: false
+    - code: 01000000
+    - message: internal server error
+    - payload: 
+#### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": "list withdraw cryptocurrencies",
+    "payload": [
+  {
+    "id": "ETH",
+    "symbol": "ETH",
+    "name": "Ethereum",
+    "icon": "/elements/group_2371.svg",
+    "decimals": 18,
+    "contract": "0x",
+    "fee": 0
+  },
+  ...
+]
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "01000000",
+    "message": "internal server error",
+    "payload": {}
+}
 ```
 ## users
 ### /cfds
