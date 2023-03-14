@@ -13,6 +13,7 @@
 - servers:
 - url: https://virtserver.swaggerhub.com/TzuHanLiang/TideBit-DeFi/1.0.0
 - description: SwaggerHub API Auto Mocking
+- edit: https://app.swaggerhub.com/apis/TzuHanLiang/TideBit-DeFi/1.0.0
 # tags:
 ## users
 - name: users
