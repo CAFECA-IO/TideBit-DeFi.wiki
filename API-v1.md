@@ -34,6 +34,7 @@
 - [listDepositCryptocurrencies](#listDepositCryptocurrencies)
 - [listWithdrawCryptocurrencies](#listWithdrawCryptocurrencies)
 - [getCandlestickData](#getCandlestickData)
+- [listHistories](#listHistories)
 - [listCFDTrades](#listCFDTrades)
 - [getCFDTrade](#getCFDTrade)
 - [createCFDTrade](#createCFDTrade)
@@ -44,7 +45,7 @@
 - [createDepositTrades](#createDepositTrades)
 - [listWithdrawTrades](#listWithdrawTrades)
 - [createWithdrawTrades](#createWithdrawTrades)
-- [shareTradeRecord](#shareTradeRecord)
+- ~[shareTradeRecord](#shareTradeRecord)~
 - [addFavoriteTickers](#addFavoriteTickers)
 - [removeFavoriteTickers](#removeFavoriteTickers)
 - [listBalances](#listBalances)
@@ -52,7 +53,6 @@
 - [connectEmail](#connectEmail)
 - [toggleEmailNotifications](#toggleEmailNotifications)
 - [readNotification](#readNotification)
-- [initAssistance](#initAssistance)
 - [reportIssue](#reportIssue)
 - [getNews](#getNews)
 - [getNewsDetail](#getNewsDetail)
@@ -710,7 +710,6 @@ PUT /api/users/tickers
 | payload  | ITickerData[]      | response data |
 
 ## removeFavoriteTickers
-## addFavoriteTickers
 ### tag
   - users
 ### HTTP Request
@@ -759,19 +758,17 @@ GET /api/users/balances
 ## toggleEmailNotifications
 ## readNotification
 # General
-## initAssistance()
 ## reportIssue()
+## listNews()
 ## getNews()
-## getNewsDetail()
-## getCourses()
-## getCourseDetail()
-## getAnnouncements()
-## setAnnouncementIsRead()
-## getAnnouncementDetail()
-## getFAQs()
-## getFAQDetails()
-## jobApply()
-## getJobs()
+## listCourses()
+## getCourse()
+## listNotifications()
+## getNotification()
+## listFAQs()
+## getFAQ()
+## jobApply() // 應徵
+## listJobs() // 我們提供的工作機會
 
 # components:
 ## schemas:
