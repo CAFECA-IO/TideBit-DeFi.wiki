@@ -1,9 +1,9 @@
 # tag:
-- name: users
+## users
   - description: Secured login-user-only calls
-- name: market
+## markets
   - description: public market data
-## API settings
+# API settings
 - openapi: 3.0.0
 - info:
   - title: TideBit-DeFi API
@@ -18,7 +18,7 @@
 - url: https://virtserver.swaggerhub.com/TzuHanLiang/TideBit-DeFi/1.0.0
 - description: SwaggerHub API Auto Mocking
 - edit: https://app.swaggerhub.com/apis/TzuHanLiang/TideBit-DeFi/1.0.0
-## 統一的Response格式
+# 統一的Response格式
 ```json
 {
   "powerby": "TideBit-DeFi API v1.0.0",
@@ -28,9 +28,10 @@
   "payload": {}
 }
 ```
+# APIs
 ## listTickers
 ### tag
-- market
+  - markets
 ### HTTP Request
 ```json
 GET /api/tickers
