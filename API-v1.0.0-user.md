@@ -228,8 +228,6 @@ const body = {
     "code":  "00000000",
     "message": "User favorite tickers",
     "payload": [],
-  ...
-]
 }
 ```
 - 失敗的回傳
@@ -292,10 +290,8 @@ GET /api/user/balances
             currency: "USDT",
             available: 138.23,
             locked: 80.44;
-        }
+        },
     ],
-  ...
-]
 }
 ```
 - 失敗的回傳
@@ -346,9 +342,7 @@ GET /api/user/code?email="emily.liang@mermer.cc"
     "success": true,
     "code":  "00000000",
     "message": "result of send verify email code",
-    "payload": ture,
-  ...
-]
+    "payload": ture
 }
 ```
 - 失敗的回傳
@@ -404,8 +398,6 @@ const body = {
     "code":  "00000000",
     "message": "result of connect wallet with email",
     "payload": true,
-  ...
-]
 }
 ```
 - 失敗的回傳
@@ -462,8 +454,6 @@ const body = {
     "code":  "00000000",
     "message": 'result of updating email notifications subscribled status',
     "payload": true,
-  ...
-]
 }
 ```
 - 失敗的回傳
@@ -518,9 +508,7 @@ const body = {
     "success": true,
     "code":  "00000000",
     "message": "result of updating news letters subscribled status",
-    "payload": -,
-  ...
-]
+    "payload": true,
 }
 ```
 - 失敗的回傳
@@ -576,8 +564,6 @@ const body = {
     "code":  "00000000",
     "message": "list of notificationId that user has read",
     "payload": ["N20230316_001"],
-  ...
-]
 }
 ```
 - 失敗的回傳
