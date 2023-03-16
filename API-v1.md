@@ -1,24 +1,4 @@
 # TideBit-DeFi API v1.0.0
-# tag:
-## users
-  - description: Secured login-user-only calls
-## markets
-  - description: public market data
-# API settings
-- openapi: 3.0.0
-- info:
-  - title: TideBit-DeFi API
-  - description: This is a simple API
-  - contact:
-    - email: emily.liang@mermer.cc
-  - license:
-    - name: GPL v3
-    - url: http://www.apache.org/licenses/LICENSE-2.0.html
-  - version: 1.0.0
-- servers:
-- url: https://virtserver.swaggerhub.com/TzuHanLiang/TideBit-DeFi/1.0.0
-- description: SwaggerHub API Auto Mocking
-- edit: https://app.swaggerhub.com/apis/TzuHanLiang/TideBit-DeFi/1.0.0
 # 統一的Response格式
 ```json
 {
@@ -29,13 +9,24 @@
   "payload": {}
 }
 ```
+
 # APIs
+## MarketContext
 - [listTickers](#listTickers)
 - [listDepositCryptocurrencies](#listDepositCryptocurrencies)
 - [listWithdrawCryptocurrencies](#listWithdrawCryptocurrencies)
 - [getCandlestickData](#getCandlestickData)
-- [listHistories](#listHistories)
+- [getCFDQuotation](#getCFDQuotation) 
+- [getTickerHistory](#getTickerHistory) 
+## UserContext
 - [listCFDTrades](#listCFDTrades)
+- [addFavoriteTickers](#addFavoriteTickers)
+- [removeFavoriteTickers](#removeFavoriteTickers)
+- [listBalances](#listBalances)
+- [sendEmailCode](#sendEmailCode)
+- [connectEmail](#connectEmail)
+- [toggleEmailNotifications](#toggleEmailNotifications)
+- [readNotification](#readNotification)
 - [getCFDTrade](#getCFDTrade)
 - [createCFDTrade](#createCFDTrade)
 - [updateCFDTrade](#updateCFDTrade)
@@ -45,34 +36,27 @@
 - [createDepositTrades](#createDepositTrades)
 - [listWithdrawTrades](#listWithdrawTrades)
 - [createWithdrawTrades](#createWithdrawTrades)
-- ~[shareTradeRecord](#shareTradeRecord)~
-- [addFavoriteTickers](#addFavoriteTickers)
-- [removeFavoriteTickers](#removeFavoriteTickers)
-- [listBalances](#listBalances)
-- [sendEmailCode](#sendEmailCode)
-- [connectEmail](#connectEmail)
-- [toggleEmailNotifications](#toggleEmailNotifications)
-- [readNotification](#readNotification)
+## GeneralContext
 - [reportIssue](#reportIssue)
+- [listNews](#listNews)
 - [getNews](#getNews)
-- [getNewsDetail](#getNewsDetail)
-- [getCourses](#getCourses)
-- [getCourseDetail](#getCourseDetail)
-- [getAnnouncements](#getAnnouncements)
-- [setAnnouncementIsRead](#setAnnouncementIsRead)
-- [getAnnouncementDetail](#getAnnouncementDetail)
-- [getFAQs](#getFAQs)
-- [getFAQDetails](#getFAQDetails)
-- [jobApply](#jobApply)
-- [getJobs](#getJobs)
+- [listCourses](#listCourses)
+- [getCourse](#getCourse)
+- [listNotifications](#listNotifications)
+- [getNotification](#getNotification)
+- [listFAQs](#listFAQs)
+- [getFAQ](#getFAQ)
+- [listJobs](#listJobs) TideBit-DeFi 提供的工作機會
+- [getJob](#getJob) TideBit-DeFi 提供的工作細節
+- [applyJob](#applyJob) 應徵工作
 
-# Markets
+# Market
+ - description: public market data
 ## listTickers
-### tag
-  - markets
+ - description: available tickers provide by TideBit-DeFi, all tickers' base unit is USDT
 ### HTTP Request
 ```typescript
-GET /api/markets/tickers
+GET /api/market/tickers
 ```
 ### Parameters
 | name      | type    | description | required | default |
@@ -83,7 +67,7 @@ GET /api/markets/tickers
 ### Request Example
 list available tickers
 ```typescript
-GET /api/tickers?limit=50&timespan=1m
+GET /api/market/tickers?limit=50&timespan=1m
 ```
 ### Response
 
@@ -145,7 +129,6 @@ GET /api/tickers?limit=50&timespan=1m
       "lineGraphWidthMobile": "140"
     }
   },
-  ...
 ]
 }
 ```
@@ -161,17 +144,16 @@ GET /api/tickers?limit=50&timespan=1m
 ```
 
 ## listDepositCryptocurrencies
-### tag
-- market
+ - description: depositable currencies provided by TideBit-DeFi
 ### HTTP Request
-```json
-GET /api/markets/deposits-currency
+```typescript=
+GET /api/market/deposits-currency
 ```
 
 ### Request Example
 list Deposit Cryptocurrencies
-```
-GET /api/deposits-currency
+```typescript=
+GET /api/market/deposits-currency
 ```
 ### Response
 
@@ -203,7 +185,6 @@ GET /api/deposits-currency
     "contract": "0x",
     "fee": 0
   },
-  ...
 ]
 }
 ```
@@ -214,22 +195,20 @@ GET /api/deposits-currency
     "success": false,
     "code":  "01000000",
     "message": "internal server error",
-    "payload": {}
+    "payload": null
 }
 ```
 
 ## listWithdrawCryptocurrencies
-### tag
-- market
+ - description: withdrawable currencies provided by TideBit-DeFi
 ### HTTP Request
-```json
-GET /api/markets/withdraws-currency
+```typescript=
+GET /api/market/withdraws-currency
 ```
-
 ### Request Example
 list Withdraw Cryptocurrencies
-```
-GET /api/withdraws-currency
+```typescript=
+GET /api/market/withdraws-currency
 ```
 ### Response
 
@@ -272,16 +251,15 @@ GET /api/withdraws-currency
     "success": false,
     "code":  "01000000",
     "message": "internal server error",
-    "payload": {}
+    "payload": null
 }
 ```
 
 ## getCandlestickData
-### tag
-- market
+ - description: Retrieve the candlestick chart data of a ticker. Charts are returned in groups based on the requested bar.
 ### HTTP Request
 ```typescript
-GET /api/markets/candlesticks?symbol=ETH
+GET /api/market/candlesticks?symbol=ETH
 ```
 ### Parameters
 | name      | type    | description | required | default |
@@ -293,7 +271,7 @@ GET /api/markets/candlesticks?symbol=ETH
 ### Request Example
 get Candlestick Data
 ```typescript
-GET /api/candlesticks?symbol=ETH&timespan=1m&limit=50
+GET /api/market/candlesticks?symbol=ETH&timespan=1m&limit=50
 ```
 ### Response
 
@@ -340,13 +318,114 @@ GET /api/candlesticks?symbol=ETH&timespan=1m&limit=50
 }
 ```
 
-# Histories
-## listHistories
-### tag
-- users
+## getCFDQuotation
+- description: 
 ### HTTP Request
+```typescript
+
+```
+### Parameters
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+
+
+### Request Example
+
+```typescript
+
+```
+### Response
+
+#### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | - \| null| response data |
+
+#### Response Example
+- 成功的回傳
 ```json
-GET /api/histories
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": -,
+    "payload": -,
+  ...
+]
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "09000000",
+    "message": "bad input parameterr",
+    "payload": null
+}
+```
+## getTickerHistory
+- description: 
+### HTTP Request
+```typescript
+
+```
+### Parameters
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+
+
+### Request Example
+
+```typescript
+
+```
+### Response
+
+#### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | - \| null| response data |
+
+#### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": -,
+    "payload": -,
+  ...
+]
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "09000000",
+    "message": "bad input parameterr",
+    "payload": null
+}
+```
+# User
+## listHistories
+ - descriptions: retrive user order records, including order modification records, for example: cfd order can be create, update and close.
+### HTTP Request
+```typescript
+GET /api/user/histories
 ```
 ### Parameters
 | name      | type    | description | required | default |
@@ -356,8 +435,8 @@ GET /api/histories
 
 ### Request Example
 list User Histories
-```
-GET /api/histories?limit=100
+```typescript
+GET /api/user/histories?limit=100
 ```
 ### Response
 #### Response Parameters
@@ -474,219 +553,6 @@ GET /api/histories?limit=100
 }
 ```
 
-# Trades
-## listCFDTrades
-### tag
-  - markets
-### HTTP Request
-```typescript
-GET /api/trades/cfds
-```
-### Parameters
-| name      | type    | description | required | default |
-| --------  | ------- | ----------- | -------- | ------- |
-| state     | string  | --  | false  | --  |
-
-### Response
-#### Response Parameters
-
-| name     | type      | description |
-| -------- | --------- | ----------- |
-| powerby  | string    | TideBit-DeFi api 1.0.0 |
-| success  | boolean   | request 成功或失敗 |
-| code     | string    | response code |
-| message  | string    | description of response data |
-| payload  | IAcceptedCFDOrder[] \| null| response data |
-
-## getCFDTrade
-### tag
-  - users
-### HTTP Request
-```typescript
-GET /api/trades/cfds/[:id]
-```
-### Parameters
-| name      | type    | description | required | default |
-| --------  | ------- | ----------- | -------- | ------- |
-| state     | string  | --  | false  | --  |
-
-### Response
-#### Response Parameters
-
-| name     | type      | description |
-| -------- | --------- | ----------- |
-| powerby  | string    | TideBit-DeFi api 1.0.0 |
-| success  | boolean   | request 成功或失敗 |
-| code     | string    | response code |
-| message  | string    | description of response data |
-| payload  | IAcceptedCFDOrder \| null| response data |
-
-## createCFDTrade
-### tag
-  - users
-### HTTP Request
-```typescript
-POST /api/trades/cfds
-```
-### body
-| name      | type    | description | required | default |
-| --------  | ------- | ----------- | -------- | ------- |
-
-### Response
-#### Response Parameters
-
-| name     | type      | description |
-| -------- | --------- | ----------- |
-| powerby  | string    | TideBit-DeFi api 1.0.0 |
-| success  | boolean   | request 成功或失敗 |
-| code     | string    | response code |
-| message  | string    | description of response data |
-| payload  | IAcceptedCFDOrder \| null| response data |
-
-## updateCFDTrade
-### tag
-  - users
-### HTTP Request
-```typescript
-PUT /api/trades/cfds/[:id]
-```
-### body
-| name      | type    | description | required | default |
-| --------  | ------- | ----------- | -------- | ------- |
-| type      | string  | apply update CFD order| true | UPDATE |
-
-### Response
-#### Response Parameters
-
-| name     | type      | description |
-| -------- | --------- | ----------- |
-| powerby  | string    | TideBit-DeFi api 1.0.0 |
-| success  | boolean   | request 成功或失敗 |
-| code     | string    | response code |
-| message  | string    | description of response data |
-| payload  | IAcceptedCFDOrder \| null| response data |
-
-## closeCFDTrade
-### tag
-  - users
-### HTTP Request
-```typescript
-PUT /api/trades/cfds/[:id]
-```
-### body
-| name      | type    | description | required | default |
-| --------  | ------- | ----------- | -------- | ------- |
-| type      | string  | apply close CFD order| true | CLOSE |
-
-## listDepositTrades
-### tag
-  - users
-### HTTP Request
-```typescript
-GET /api/trades/deposits
-```
-### Parameters
-| name      | type    | description | required | default |
-| --------  | ------- | ----------- | -------- | ------- |
-
-### Response
-#### Response Parameters
-
-| name     | type      | description |
-| -------- | --------- | ----------- |
-| powerby  | string    | TideBit-DeFi api 1.0.0 |
-| success  | boolean   | request 成功或失敗 |
-| code     | string    | response code |
-| message  | string    | description of response data |
-| payload  | IAcceptedDepositOrder[] \| null| response data |
-
-## createDepositTrades
-### tag
-  - users
-### HTTP Request
-```typescript
-POST /api/trades/deposits
-```
-### body
-| name      | type    | description | required | default |
-| --------  | ------- | ----------- | -------- | ------- |
-
-### Response
-#### Response Parameters
-
-| name     | type      | description |
-| -------- | --------- | ----------- |
-| powerby  | string    | TideBit-DeFi api 1.0.0 |
-| success  | boolean   | request 成功或失敗 |
-| code     | string    | response code |
-| message  | string    | description of response data |
-| payload  | IAcceptedDepositOrder[] \| null| response data |
-
-## listWithdrawTrades
-```typescript
-GET /api/trades/withdraws
-```
-### Parameters
-| name      | type    | description | required | default |
-| --------  | ------- | ----------- | -------- | ------- |
-
-### Response
-#### Response Parameters
-
-| name     | type      | description |
-| -------- | --------- | ----------- |
-| powerby  | string    | TideBit-DeFi api 1.0.0 |
-| success  | boolean   | request 成功或失敗 |
-| code     | string    | response code |
-| message  | string    | description of response data |
-| payload  | IAcceptedWithdrawOrder[] \| null| response data |
-
-## createWithdrawTrades
-### tag
-  - users
-### HTTP Request
-```typescript
-POST /api/trades/withdraws
-```
-### body
-| name      | type    | description | required | default |
-| --------  | ------- | ----------- | -------- | ------- |
-
-### Response
-#### Response Parameters
-
-| name     | type      | description |
-| -------- | --------- | ----------- |
-| powerby  | string    | TideBit-DeFi api 1.0.0 |
-| success  | boolean   | request 成功或失敗 |
-| code     | string    | response code |
-| message  | string    | description of response data |
-| payload  | IAcceptedWithdrawOrder[] \| null| response data |
-
-
-## shareTradeRecord
-### tag
-  - users
-### HTTP Request
-```typescript
-POST /api/trades/share
-```
-### body
-| name      | type    | description | required | default |
-| --------  | ------- | ----------- | -------- | ------- |
-
-### Response
-#### Response Parameters
-
-| name     | type      | description |
-| -------- | --------- | ----------- |
-| powerby  | string    | TideBit-DeFi api 1.0.0 |
-| success  | boolean   | request 成功或失敗 |
-| code     | string    | response code |
-| message  | string    | description of response data |
-| payload  | null      | response data |
-
-# Users
 ## addFavoriteTickers
 ### tag
   - users
@@ -754,21 +620,1024 @@ GET /api/users/balances
 | payload  | IBalance[]      | response data |
 
 ## sendEmailCode
+- description: 
+### HTTP Request
+```typescript
+
+```
+### Parameters
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+
+
+### Request Example
+
+```typescript
+
+```
+### Response
+
+#### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | - \| null| response data |
+
+#### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": -,
+    "payload": -,
+  ...
+]
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "09000000",
+    "message": "bad input parameterr",
+    "payload": null
+}
+```
 ## connectEmail
+- description: 
+### HTTP Request
+```typescript
+
+```
+### Parameters
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+
+
+### Request Example
+
+```typescript
+
+```
+### Response
+
+#### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | - \| null| response data |
+
+#### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": -,
+    "payload": -,
+  ...
+]
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "09000000",
+    "message": "bad input parameterr",
+    "payload": null
+}
+```
 ## toggleEmailNotifications
+- description: 
+### HTTP Request
+```typescript
+
+```
+### Parameters
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+
+
+### Request Example
+
+```typescript
+
+```
+### Response
+
+#### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | - \| null| response data |
+
+#### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": -,
+    "payload": -,
+  ...
+]
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "09000000",
+    "message": "bad input parameterr",
+    "payload": null
+}
+```
 ## readNotification
+- description: 
+### HTTP Request
+```typescript
+
+```
+### Parameters
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+
+
+### Request Example
+
+```typescript
+
+```
+### Response
+
+#### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | - \| null| response data |
+
+#### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": -,
+    "payload": -,
+  ...
+]
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "09000000",
+    "message": "bad input parameterr",
+    "payload": null
+}
+```
+# Trades
+## listCFDTrades
+- description: 
+### HTTP Request
+```typescript
+GET /api/trades/cfds
+```
+### Parameters
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+| state     | string  | --  | false  | --  |
+
+### Request Example
+```typescript
+GET /api/trades/cfds?limit=100
+```
+### Response
+#### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | IAcceptedCFDOrder[] \| null| response data |
+
+## getCFDTrade
+### tag
+- description: 
+### HTTP Request
+```typescript
+GET /api/trades/cfds/[:id]
+```
+### Parameters
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+| state     | string  | --  | false  | --  |
+
+### Request Example
+```typescript
+GET /api/trades/cfds/20230316ETH
+```
+### Response
+#### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | IAcceptedCFDOrder \| null| response data |
+
+## createCFDTrade
+- description: 
+### HTTP Request
+```typescript
+POST /api/trades/cfds
+```
+### body
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+
+### Request Example
+```typescript
+
+```
+### Response
+#### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | IAcceptedCFDOrder \| null| response data |
+
+## updateCFDTrade
+- description: 
+### HTTP Request
+```typescript
+PUT /api/trades/cfds/[:id]
+```
+### body
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+| type      | string  | apply update CFD order| true | UPDATE |
+
+### Request Example
+```typescript
+
+```
+### Response
+#### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | IAcceptedCFDOrder \| null| response data |
+
+## closeCFDTrade
+- description: 
+### HTTP Request
+```typescript
+PUT /api/trades/cfds/[:id]
+```
+### body
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+| type      | string  | apply close CFD order| true | CLOSE |
+
+## listDepositTrades
+- description: 
+### HTTP Request
+```typescript
+GET /api/trades/deposits
+```
+### Parameters
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+
+### Response
+#### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | IAcceptedDepositOrder[] \| null| response data |
+
+## createDepositTrades
+- description: 
+
+### HTTP Request
+```typescript
+POST /api/trades/deposits
+```
+### body
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+
+### Response
+#### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | IAcceptedDepositOrder[] \| null| response data |
+
+## listWithdrawTrades
+- description: 
+### HTTP Request
+```typescript
+GET /api/trades/withdraws
+```
+### Parameters
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+
+### Response
+#### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | IAcceptedWithdrawOrder[] \| null| response data |
+
+## createWithdrawTrades
+- description: 
+### HTTP Request
+```typescript
+POST /api/trades/withdraws
+```
+### body
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+
+### Response
+#### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | IAcceptedWithdrawOrder[] \| null| response data |
+
+
 # General
-## reportIssue()
-## listNews()
-## getNews()
-## listCourses()
-## getCourse()
-## listNotifications()
-## getNotification()
-## listFAQs()
-## getFAQ()
-## jobApply() // 應徵
-## listJobs() // 我們提供的工作機會
+## reportIssue
+- description: 
+### HTTP Request
+```typescript
+
+```
+### Parameters
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+
+
+### Request Example
+
+```typescript
+
+```
+### Response
+
+#### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | - \| null| response data |
+
+#### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": -,
+    "payload": -,
+  ...
+]
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "09000000",
+    "message": "bad input parameterr",
+    "payload": null
+}
+```
+## listNews
+- description: 
+### HTTP Request
+```typescript
+
+```
+### Parameters
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+
+
+### Request Example
+
+```typescript
+
+```
+### Response
+
+#### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | - \| null| response data |
+
+#### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": -,
+    "payload": -,
+  ...
+]
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "09000000",
+    "message": "bad input parameterr",
+    "payload": null
+}
+```
+## getNews
+- description: 
+### HTTP Request
+```typescript
+
+```
+### Parameters
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+
+
+### Request Example
+
+```typescript
+
+```
+### Response
+
+#### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | - \| null| response data |
+
+#### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": -,
+    "payload": -,
+  ...
+]
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "09000000",
+    "message": "bad input parameterr",
+    "payload": null
+}
+```
+## listCourses
+- description: 
+### HTTP Request
+```typescript
+
+```
+### Parameters
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+
+
+### Request Example
+
+```typescript
+
+```
+### Response
+
+#### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | - \| null| response data |
+
+#### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": -,
+    "payload": -,
+  ...
+]
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "09000000",
+    "message": "bad input parameterr",
+    "payload": null
+}
+```
+## getCourse
+- description: 
+### HTTP Request
+```typescript
+
+```
+### Parameters
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+
+
+### Request Example
+
+```typescript
+
+```
+### Response
+
+#### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | - \| null| response data |
+
+#### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": -,
+    "payload": -,
+  ...
+]
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "09000000",
+    "message": "bad input parameterr",
+    "payload": null
+}
+```
+## listNotifications
+- description: 
+### HTTP Request
+```typescript
+
+```
+### Parameters
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+
+
+### Request Example
+
+```typescript
+
+```
+### Response
+
+#### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | - \| null| response data |
+
+#### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": -,
+    "payload": -,
+  ...
+]
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "09000000",
+    "message": "bad input parameterr",
+    "payload": null
+}
+```
+## getNotification
+- description: 
+### HTTP Request
+```typescript
+
+```
+### Parameters
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+
+
+### Request Example
+
+```typescript
+
+```
+### Response
+
+#### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | - \| null| response data |
+
+#### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": -,
+    "payload": -,
+  ...
+]
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "09000000",
+    "message": "bad input parameterr",
+    "payload": null
+}
+```
+## listFAQs
+- description: 
+### HTTP Request
+```typescript
+
+```
+### Parameters
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+
+
+### Request Example
+
+```typescript
+
+```
+### Response
+
+#### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | - \| null| response data |
+
+#### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": -,
+    "payload": -,
+  ...
+]
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "09000000",
+    "message": "bad input parameterr",
+    "payload": null
+}
+```
+## getFAQ
+- description: 
+### HTTP Request
+```typescript
+
+```
+### Parameters
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+
+
+### Request Example
+
+```typescript
+
+```
+### Response
+
+#### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | - \| null| response data |
+
+#### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": -,
+    "payload": -,
+  ...
+]
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "09000000",
+    "message": "bad input parameterr",
+    "payload": null
+}
+```
+## listJobs TideBit-DeFi 提供的工作機會
+- description: 
+### HTTP Request
+```typescript
+
+```
+### Parameters
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+
+
+### Request Example
+
+```typescript
+
+```
+### Response
+
+#### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | - \| null| response data |
+
+#### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": -,
+    "payload": -,
+  ...
+]
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "09000000",
+    "message": "bad input parameterr",
+    "payload": null
+}
+```
+## getJob TideBit-DeFi 提供的工作細節
+- description: 
+### HTTP Request
+```typescript
+
+```
+### Parameters
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+
+
+### Request Example
+
+```typescript
+
+```
+### Response
+
+#### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | - \| null| response data |
+
+#### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": -,
+    "payload": -,
+  ...
+]
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "09000000",
+    "message": "bad input parameterr",
+    "payload": null
+}
+```
+## applyJob 應徵工作
+- description: 
+### HTTP Request
+```typescript
+
+```
+### Parameters
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+
+
+### Request Example
+
+```typescript
+
+```
+### Response
+
+#### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | - \| null| response data |
+
+#### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": -,
+    "payload": -,
+  ...
+]
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "09000000",
+    "message": "bad input parameterr",
+    "payload": null
+}
+```
 
 # components:
 ## schemas:
