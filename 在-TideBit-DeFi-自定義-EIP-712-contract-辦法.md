@@ -43,11 +43,11 @@ interface IType {
 ```
 
 ## message
- - Anything you want. Just a JSON Blob that encodes the data you want to send
- - No required fields
- - This is DApp Specific
- - Be as explicit as possible when building out the message schema.
-如果有 optional 的參數，將 type: string 的 default 值設為 '' (空字串)，將 type: uint256 的 default 值設為 0，將 type: bool 的 default 值設為 false。
+ - 根據 primary type 定義的 object
+ - 如果有 optional 的參數：
+    - 將 type: string 的 default 值設為 '' (空字串)
+    - 將 type: uint256 的 default 值設為 0
+    - 將 type: bool 的 default 值設為 false
 
 # 範例
 ## inferface of  EIP712Data
