@@ -3,17 +3,19 @@
 ## Request
 ### Request url
 ```typescript
-
+GET /api/news
 ```
 ### Parameters
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
+| limit     | integer | maximum length of news. maximum: 50, minimum: 0. | false | 50 |
+| asc       | boolean | if true, will return news order by time from old to new | false | false |
 
 
 ### Request Example
 
 ```typescript
-
+GET /api/news?limit=50
 ```
 ## Response
 
@@ -25,7 +27,7 @@
 | success  | boolean   | request 成功或失敗 |
 | code     | string    | response code |
 | message  | string    | description of response data |
-| payload  | - \| null| response data |
+| payload  | INews[] \| null| response data |
 
 ### Response Example
 - 成功的回傳
@@ -34,8 +36,8 @@
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": true,
     "code":  "00000000",
-    "message": -,
-    "payload": -,
+    "message": "list news",
+    "payload": [],
   ...
 ]
 }
@@ -55,7 +57,7 @@
 ## Request
 ### Request url
 ```typescript
-
+GET /api/news/[:id]
 ```
 ### Parameters
 | name      | type    | description | required | default |
@@ -65,7 +67,7 @@
 ### Request Example
 
 ```typescript
-
+GET /api/news/new20230316_001
 ```
 ## Response
 
@@ -77,7 +79,7 @@
 | success  | boolean   | request 成功或失敗 |
 | code     | string    | response code |
 | message  | string    | description of response data |
-| payload  | - \| null| response data |
+| payload  | INews \| null| response data |
 
 ### Response Example
 - 成功的回傳
@@ -86,8 +88,8 @@
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": true,
     "code":  "00000000",
-    "message": -,
-    "payload": -,
+    "message": "Get news by id",
+    "payload": {},
   ...
 ]
 }
@@ -107,17 +109,19 @@
 ## Request
 ### Request url
 ```typescript
-
+GET /api/courses
 ```
 ### Parameters
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
+| limit     | integer | maximum length of news. maximum: 50, minimum: 0. | false | 50 |
+| asc       | boolean | if true, will return news order by time from old to new | false | false |
 
 
 ### Request Example
 
 ```typescript
-
+GET /api/courses
 ```
 ## Response
 
@@ -129,7 +133,7 @@
 | success  | boolean   | request 成功或失敗 |
 | code     | string    | response code |
 | message  | string    | description of response data |
-| payload  | - \| null| response data |
+| payload  | ICourse[] \| null| response data |
 
 ### Response Example
 - 成功的回傳
@@ -138,8 +142,8 @@
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": true,
     "code":  "00000000",
-    "message": -,
-    "payload": -,
+    "message": "list courses",
+    "payload": [],
   ...
 ]
 }
@@ -159,7 +163,7 @@
 ## Request
 ### Request url
 ```typescript
-
+GET /api/courses/[:id]
 ```
 ### Parameters
 | name      | type    | description | required | default |
@@ -169,7 +173,7 @@
 ### Request Example
 
 ```typescript
-
+GET /api/courses/course20230316_001
 ```
 ## Response
 
@@ -181,7 +185,7 @@
 | success  | boolean   | request 成功或失敗 |
 | code     | string    | response code |
 | message  | string    | description of response data |
-| payload  | - \| null| response data |
+| payload  | ICourse \| null| response data |
 
 ### Response Example
 - 成功的回傳
@@ -190,8 +194,8 @@
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": true,
     "code":  "00000000",
-    "message": -,
-    "payload": -,
+    "message": "get course by id",
+    "payload": {},
   ...
 ]
 }
@@ -211,17 +215,18 @@
 ## Request
 ### Request url
 ```typescript
-
+GET /api/notifications
 ```
 ### Parameters
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
+| limit     | integer | maximum length of notifications. maximum: 50, minimum: 0. | false | 50 |
+| asc       | boolean | if true, will return notifications order by time from old to new | false | false |
 
 
 ### Request Example
-
 ```typescript
-
+GET /api/notifications
 ```
 ## Response
 
@@ -233,7 +238,7 @@
 | success  | boolean   | request 成功或失敗 |
 | code     | string    | response code |
 | message  | string    | description of response data |
-| payload  | - \| null| response data |
+| payload  | INotification[] \| null| response data |
 
 ### Response Example
 - 成功的回傳
@@ -242,8 +247,8 @@
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": true,
     "code":  "00000000",
-    "message": -,
-    "payload": -,
+    "message": "List Notifications",
+    "payload": [],
   ...
 ]
 }
@@ -263,7 +268,7 @@
 ## Request
 ### Request url
 ```typescript
-
+GET /api/notifications/[:id]
 ```
 ### Parameters
 | name      | type    | description | required | default |
@@ -271,10 +276,10 @@
 
 
 ### Request Example
-
 ```typescript
-
+GET /api/notifications/N20230316_001
 ```
+
 ## Response
 
 ### Response Parameters
@@ -285,7 +290,7 @@
 | success  | boolean   | request 成功或失敗 |
 | code     | string    | response code |
 | message  | string    | description of response data |
-| payload  | - \| null| response data |
+| payload  | INotification \| null| response data |
 
 ### Response Example
 - 成功的回傳
@@ -294,8 +299,8 @@
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": true,
     "code":  "00000000",
-    "message": -,
-    "payload": -,
+    "message": "get notification by id",
+    "payload": {},
   ...
 ]
 }
@@ -315,17 +320,17 @@
 ## Request
 ### Request url
 ```typescript
-
+GET /api/faqs
 ```
 ### Parameters
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
-
+| limit     | integer | maximum length of faqs. maximum: 50, minimum: 0. | false | 50 |
+| asc       | boolean | if true, will return faqs order by time from old to new | false | false |
 
 ### Request Example
-
 ```typescript
-
+GET /api/faqs
 ```
 ## Response
 
@@ -337,7 +342,7 @@
 | success  | boolean   | request 成功或失敗 |
 | code     | string    | response code |
 | message  | string    | description of response data |
-| payload  | - \| null| response data |
+| payload  | IFAQs \| null| response data |
 
 ### Response Example
 - 成功的回傳
@@ -346,8 +351,8 @@
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": true,
     "code":  "00000000",
-    "message": -,
-    "payload": -,
+    "message": "list FAQs",
+    "payload": [],
   ...
 ]
 }
@@ -367,7 +372,7 @@
 ## Request
 ### Request url
 ```typescript
-
+GET /api/faqs/[:id]
 ```
 ### Parameters
 | name      | type    | description | required | default |
@@ -377,7 +382,7 @@
 ### Request Example
 
 ```typescript
-
+GET /api/faqs/FAQ20230317_001
 ```
 ## Response
 
@@ -389,7 +394,7 @@
 | success  | boolean   | request 成功或失敗 |
 | code     | string    | response code |
 | message  | string    | description of response data |
-| payload  | - \| null| response data |
+| payload  | IFAQs \| null| response data |
 
 ### Response Example
 - 成功的回傳
@@ -398,8 +403,8 @@
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": true,
     "code":  "00000000",
-    "message": -,
-    "payload": -,
+    "message": "get FAQs by id",
+    "payload": {},
   ...
 ]
 }
@@ -419,7 +424,7 @@
 ## Request
 ### Request url
 ```typescript
-
+POST /api/issues
 ```
 ### Parameters
 | name      | type    | description | required | default |
@@ -427,9 +432,8 @@
 
 
 ### Request Example
-
 ```typescript
-
+POST /api/issues
 ```
 ## Response
 
@@ -466,23 +470,24 @@
     "payload": null
 }
 ```
-
-# listJobs TideBit-DeFi 提供的工作機會
-- description: 
+# listJobs 
+- description: TideBit-DeFi 提供的工作機會
 ## Request
 ### Request url
 ```typescript
-
+GET /api/jobs
 ```
 ### Parameters
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
+| limit     | integer | maximum length of jobs. maximum: 50, minimum: 0. | false | 50 |
+| asc       | boolean | if true, will return jobs order by time from old to new | false | false |
 
 
 ### Request Example
 
 ```typescript
-
+GET /api/jobs
 ```
 ## Response
 
@@ -494,7 +499,7 @@
 | success  | boolean   | request 成功或失敗 |
 | code     | string    | response code |
 | message  | string    | description of response data |
-| payload  | - \| null| response data |
+| payload  | ITBEJob[] \| null| response data |
 
 ### Response Example
 - 成功的回傳
@@ -503,8 +508,8 @@
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": true,
     "code":  "00000000",
-    "message": -,
-    "payload": -,
+    "message": "list Jobs",
+    "payload": [],
   ...
 ]
 }
@@ -519,12 +524,12 @@
     "payload": null
 }
 ```
-# getJob TideBit-DeFi 提供的工作細節
-- description: 
+# getJob
+- description: TideBit-DeFi 提供的工作細節
 ## Request
 ### Request url
 ```typescript
-
+GET /api/jobs/[:id]
 ```
 ### Parameters
 | name      | type    | description | required | default |
@@ -532,9 +537,8 @@
 
 
 ### Request Example
-
 ```typescript
-
+GET /api/jobs/TBEJob20230317_001
 ```
 ## Response
 
@@ -546,7 +550,7 @@
 | success  | boolean   | request 成功或失敗 |
 | code     | string    | response code |
 | message  | string    | description of response data |
-| payload  | - \| null| response data |
+| payload  | ITBEJob \| null| response data |
 
 ### Response Example
 - 成功的回傳
@@ -555,8 +559,8 @@
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": true,
     "code":  "00000000",
-    "message": -,
-    "payload": -,
+    "message": "Get Job Details by id",
+    "payload": {},
   ...
 ]
 }
@@ -576,7 +580,7 @@
 ## Request
 ### Request url
 ```typescript
-
+POST /api/jobs/[:id]
 ```
 ### Parameters
 | name      | type    | description | required | default |
@@ -584,9 +588,8 @@
 
 
 ### Request Example
-
 ```typescript
-
+POST /api/jobs/TBEJob20230317_001
 ```
 ## Response
 
@@ -598,7 +601,7 @@
 | success  | boolean   | request 成功或失敗 |
 | code     | string    | response code |
 | message  | string    | description of response data |
-| payload  | - \| null| response data |
+| payload  | boolean \| null| response data |
 
 ### Response Example
 - 成功的回傳
@@ -607,8 +610,8 @@
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": true,
     "code":  "00000000",
-    "message": -,
-    "payload": -,
+    "message": "result of apply a job",
+    "payload": true,
   ...
 ]
 }
