@@ -1,7 +1,7 @@
-# User
-## listHistories
+# listHistories
  - descriptions: retrive user order records, including order modification records, for example: cfd order can be create, update and close.
-### HTTP Request
+## Request
+### Request url
 ```typescript
 GET /api/user/histories
 ```
@@ -16,8 +16,8 @@ list User Histories
 ```typescript
 GET /api/user/histories?limit=100
 ```
-### Response
-#### Response Parameters
+## Response
+### Response Parameters
 
 | name     | type      | description |
 | -------- | --------- | ----------- |
@@ -28,7 +28,7 @@ GET /api/user/histories?limit=100
 | payload  | (IApplyCFDOrder \| IApplyDepositOrder \| IApplyWithdrawOrder)[] \| null| response data |
 
 
-#### Response Example
+### Response Example
 - 成功的回傳
 ```json
 {
@@ -131,10 +131,10 @@ GET /api/user/histories?limit=100
 }
 ```
 
-## addFavoriteTickers
-### tag
-  - users
-### HTTP Request
+# addFavoriteTickers
+ - descriptions:
+## Request
+### Request url
 ```typescript
 PUT /api/users/tickers
 ```
@@ -142,8 +142,12 @@ PUT /api/users/tickers
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
 
-### Response
-#### Response Parameters
+### Request Example
+```typescript
+
+```
+## Response
+### Response Parameters
 
 | name     | type      | description |
 | -------- | --------- | ----------- |
@@ -153,10 +157,34 @@ PUT /api/users/tickers
 | message  | string    | description of response data |
 | payload  | ITickerData[]      | response data |
 
-## removeFavoriteTickers
-### tag
-  - users
-### HTTP Request
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": -,
+    "payload": -,
+  ...
+]
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "09000000",
+    "message": "bad input parameterr",
+    "payload": null
+}
+```
+
+# removeFavoriteTickers
+ - descriptions:
+## Request
+### Request url
 ```typescript
 PUT /api/users/tickers
 ```
@@ -164,8 +192,12 @@ PUT /api/users/tickers
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
 
-### Response
-#### Response Parameters
+### Request Example
+```typescript
+
+```
+## Response
+### Response Parameters
 
 | name     | type      | description |
 | -------- | --------- | ----------- |
@@ -175,10 +207,34 @@ PUT /api/users/tickers
 | message  | string    | description of response data |
 | payload  | ITickerData[]      | response data |
 
-## listBalances
-### tag
-  - users
-### HTTP Request
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": -,
+    "payload": -,
+  ...
+]
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "09000000",
+    "message": "bad input parameterr",
+    "payload": null
+}
+```
+
+# listBalances
+ - descriptions:
+## Request
+### Request url
 ```typescript
 GET /api/users/balances
 ```
@@ -186,8 +242,12 @@ GET /api/users/balances
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
 
-### Response
-#### Response Parameters
+### Request Example
+```typescript
+
+```
+## Response
+### Response Parameters
 
 | name     | type      | description |
 | -------- | --------- | ----------- |
@@ -197,35 +257,7 @@ GET /api/users/balances
 | message  | string    | description of response data |
 | payload  | IBalance[]      | response data |
 
-## sendEmailCode
-- description: 
-### HTTP Request
-```typescript
-
-```
-### Parameters
-| name      | type    | description | required | default |
-| --------  | ------- | ----------- | -------- | ------- |
-
-
-### Request Example
-
-```typescript
-
-```
-### Response
-
-#### Response Parameters
-
-| name     | type      | description |
-| -------- | --------- | ----------- |
-| powerby  | string    | TideBit-DeFi api 1.0.0 |
-| success  | boolean   | request 成功或失敗 |
-| code     | string    | response code |
-| message  | string    | description of response data |
-| payload  | - \| null| response data |
-
-#### Response Example
+### Response Example
 - 成功的回傳
 ```json
 {
@@ -248,9 +280,11 @@ GET /api/users/balances
     "payload": null
 }
 ```
-## connectEmail
+
+# sendEmailCode
 - description: 
-### HTTP Request
+## Request
+### Request url
 ```typescript
 
 ```
@@ -258,15 +292,14 @@ GET /api/users/balances
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
 
-
 ### Request Example
-
 ```typescript
 
 ```
-### Response
 
-#### Response Parameters
+## Response
+
+### Response Parameters
 
 | name     | type      | description |
 | -------- | --------- | ----------- |
@@ -276,7 +309,7 @@ GET /api/users/balances
 | message  | string    | description of response data |
 | payload  | - \| null| response data |
 
-#### Response Example
+### Response Example
 - 成功的回傳
 ```json
 {
@@ -299,9 +332,10 @@ GET /api/users/balances
     "payload": null
 }
 ```
-## toggleEmailNotifications
+# connectEmail
 - description: 
-### HTTP Request
+## Request
+### Request url
 ```typescript
 
 ```
@@ -311,13 +345,12 @@ GET /api/users/balances
 
 
 ### Request Example
-
 ```typescript
 
 ```
-### Response
+## Response
 
-#### Response Parameters
+### Response Parameters
 
 | name     | type      | description |
 | -------- | --------- | ----------- |
@@ -327,7 +360,7 @@ GET /api/users/balances
 | message  | string    | description of response data |
 | payload  | - \| null| response data |
 
-#### Response Example
+### Response Example
 - 成功的回傳
 ```json
 {
@@ -350,9 +383,10 @@ GET /api/users/balances
     "payload": null
 }
 ```
-## readNotification
+# toggleEmailNotifications
 - description: 
-### HTTP Request
+## Request
+### Request url
 ```typescript
 
 ```
@@ -362,13 +396,12 @@ GET /api/users/balances
 
 
 ### Request Example
-
 ```typescript
 
 ```
-### Response
+## Response
 
-#### Response Parameters
+### Response Parameters
 
 | name     | type      | description |
 | -------- | --------- | ----------- |
@@ -378,7 +411,58 @@ GET /api/users/balances
 | message  | string    | description of response data |
 | payload  | - \| null| response data |
 
-#### Response Example
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": -,
+    "payload": -,
+  ...
+]
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "09000000",
+    "message": "bad input parameterr",
+    "payload": null
+}
+```
+# readNotification
+- description: 
+## Request
+### Request url
+```typescript
+
+```
+### Parameters
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+
+
+### Request Example
+```typescript
+
+```
+## Response
+
+### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | - \| null| response data |
+
+### Response Example
 - 成功的回傳
 ```json
 {
