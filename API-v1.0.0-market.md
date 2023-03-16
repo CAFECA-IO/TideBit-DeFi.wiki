@@ -1,5 +1,3 @@
-# Market
- - description: public market data
 ## listTickers
  - description: available tickers provide by TideBit-DeFi, all tickers' base unit is USDT
 ### HTTP Request
