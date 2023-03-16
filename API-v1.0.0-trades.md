@@ -8,7 +8,10 @@ GET /api/trades/cfds
 ### Parameters
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
-| state     | string  | --  | false  | --  |
+| ticker    | string  | ticker id, if ticker is undefined will return all tickers' cfd trades  | false  | --  |
+| status    | string  | order status, status can be PROCESSING、SUCCESS、CANCELDED、FAILED, if state is undefined will return all status of cfd trades  | false  | --  |
+| state     | string  | order state, state can be OPENING、CLOSED、FREEZED, if state is undefined will return all state of cfd trades   | false  | --  |
+| limit     | integer | maximum length of cfds. maximum: 50, minimum: 0. | false | 50 |
 
 ### Request Example
 ```typescript
