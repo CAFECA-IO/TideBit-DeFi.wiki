@@ -1,3 +1,4 @@
+# TideBit-DeFi API v1.0.0
 # 統一的Response格式
 ```json
 {
@@ -24,7 +25,8 @@
 - [listBalances](https://github.com/CAFECA-IO/TideBit-DeFi/wiki/API-v1.0.0-user#listBalances)
 - [sendEmailCode](https://github.com/CAFECA-IO/TideBit-DeFi/wiki/API-v1.0.0-user#sendEmailCode)
 - [connectEmail](https://github.com/CAFECA-IO/TideBit-DeFi/wiki/API-v1.0.0-user#connectEmail)
-- [toggleEmailNotifications](https://github.com/CAFECA-IO/TideBit-DeFi/wiki/API-v1.0.0-user#toggleEmailNotifications)
+- [subscribeEmailNotifications](https://github.com/CAFECA-IO/TideBit-DeFi/wiki/API-v1.0.0-user#subscribeEmailNotifications)
+- [subscribeNewsletters](https://github.com/CAFECA-IO/TideBit-DeFi/wiki/API-v1.0.0-user#subscribeNewsletters)
 - [readNotification](https://github.com/CAFECA-IO/TideBit-DeFi/wiki/API-v1.0.0-user#readNotification)
 - [listCFDTrades](https://github.com/CAFECA-IO/TideBit-DeFi/wiki/API-v1.0.0-trades#listCFDTrades)
 - [getCFDTrade](https://github.com/CAFECA-IO/TideBit-DeFi/wiki/API-v1.0.0-trades#getCFDTrade)
