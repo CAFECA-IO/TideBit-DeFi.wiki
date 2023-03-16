@@ -34,8 +34,6 @@ GET /api/trades/cfds?limit=100
     "code":  "00000000",
     "message": -,
     "payload": -,
-  ...
-]
 }
 ```
 - 失敗的回傳
@@ -83,8 +81,6 @@ GET /api/trades/cfds/20230316ETH
     "code":  "00000000",
     "message": -,
     "payload": -,
-  ...
-]
 }
 ```
 - 失敗的回傳
@@ -131,8 +127,6 @@ POST /api/trades/cfds
     "code":  "00000000",
     "message": -,
     "payload": -,
-  ...
-]
 }
 ```
 - 失敗的回傳
@@ -180,8 +174,6 @@ PUT /api/trades/cfds/[:id]
     "code":  "00000000",
     "message": -,
     "payload": -,
-  ...
-]
 }
 ```
 - 失敗的回傳
@@ -229,8 +221,6 @@ PUT /api/trades/cfds/[:id]
     "code":  "00000000",
     "message": -,
     "payload": -,
-  ...
-]
 }
 ```
 - 失敗的回傳
@@ -256,7 +246,7 @@ GET /api/trades/deposits
 ### Request Example
 
 ```typescript
-
+GET /api/trades/deposits
 ```
 ## Response
 ### Response Parameters
@@ -277,8 +267,6 @@ GET /api/trades/deposits
     "code":  "00000000",
     "message": -,
     "payload": -,
-  ...
-]
 }
 ```
 - 失敗的回傳
@@ -326,8 +314,6 @@ POST /api/trades/deposits
     "code":  "00000000",
     "message": -,
     "payload": -,
-  ...
-]
 }
 ```
 - 失敗的回傳
@@ -353,7 +339,7 @@ GET /api/trades/withdraws
 ### Request Example
 
 ```typescript
-
+GET /api/trades/withdraws
 ```
 ## Response
 ### Response Parameters
@@ -374,8 +360,6 @@ GET /api/trades/withdraws
     "code":  "00000000",
     "message": -,
     "payload": -,
-  ...
-]
 }
 ```
 - 失敗的回傳
@@ -422,8 +406,6 @@ POST /api/trades/withdraws
     "code":  "00000000",
     "message": -,
     "payload": -,
-  ...
-]
 }
 ```
 - 失敗的回傳
