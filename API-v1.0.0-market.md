@@ -36,47 +36,47 @@ GET /api/market/tickers?limit=50&timespan=1m
     "code":  "00000000",
     "message": "list available tickers",
     "payload": [
-  {
-    "currency": "ETH",
-    "chain": "1",
-    "star": false,
-    "starred": false,
-    "price": 1620.74,
-    "priceChange": 71.52,
-    "fluctuating": 4.46,
-    "tradingVolume": 281819.863048,
-    "tokenImg": "/elements/group_2371.svg",
-    "upOrDown": "UP",
-    "lineGraphProps": {
-      "dataArray": [
-        1620.74,
-        1620.67,
-        1544.09,
-        1589.73,
-        1575.12,
-        1578.42,
-        1611.41,
-        1584.61,
-        1588.98,
-        1575.46
-      ],
-      "strokeColor": [
-        "#17BF88",
-        "#E86D6D",
-        "#E86D6D",
-        "#17BF88",
-        "#E86D6D",
-        "#17BF88",
-        "#17BF88",
-        "#E86D6D",
-        "#17BF88",
-        "#E86D6D"
-      ],
-      "lineGraphWidth": "170",
-      "lineGraphWidthMobile": "140"
-    }
-  },
-]
+        {
+            "currency": "ETH",
+            "chain": "1",
+            "star": false,
+            "starred": false,
+            "price": 1620.74,
+            "priceChange": 71.52,
+            "fluctuating": 4.46,
+            "tradingVolume": 281819.863048,
+            "tokenImg": "/elements/group_2371.svg",
+            "upOrDown": "UP",
+            "lineGraphProps": {
+              "dataArray": [
+                1620.74,
+                1620.67,
+                1544.09,
+                1589.73,
+                1575.12,
+                1578.42,
+                1611.41,
+                1584.61,
+                1588.98,
+                1575.46
+              ],
+            "strokeColor": [
+                "#17BF88",
+                "#E86D6D",
+                "#E86D6D",
+                "#17BF88",
+                "#E86D6D",
+                "#17BF88",
+                "#17BF88",
+                "#E86D6D",
+                "#17BF88",
+                "#E86D6D"
+                ],
+            "lineGraphWidth": "170",
+            "lineGraphWidthMobile": "140"
+            }
+        },
+    ]
 }
 ```
 - 失敗的回傳
@@ -125,16 +125,16 @@ GET /api/market/deposits-currency
     "code":  "00000000",
     "message": "list deposit cryptocurrencies",
     "payload": [
-  {
-    "id": "ETH",
-    "symbol": "ETH",
-    "name": "Ethereum",
-    "icon": "/elements/group_2371.svg",
-    "decimals": 18,
-    "contract": "0x",
-    "fee": 0
-  },
-]
+        {
+            "id": "ETH",
+            "symbol": "ETH",
+            "name": "Ethereum",
+            "icon": "/elements/group_2371.svg",
+            "decimals": 18,
+            "contract": "0x",
+            "fee": 0
+        },
+    ]
 }
 ```
 - 失敗的回傳
@@ -181,17 +181,16 @@ GET /api/market/withdraws-currency
     "code":  "00000000",
     "message": "list withdraw cryptocurrencies",
     "payload": [
-  {
-    "id": "ETH",
-    "symbol": "ETH",
-    "name": "Ethereum",
-    "icon": "/elements/group_2371.svg",
-    "decimals": 18,
-    "contract": "0x",
-    "fee": 0
-  },
-  ...
-]
+        {
+            "id": "ETH",
+            "symbol": "ETH",
+            "name": "Ethereum",
+            "icon": "/elements/group_2371.svg",
+            "decimals": 18,
+            "contract": "0x",
+            "fee": 0
+        },
+    ]
 }
 ```
 - 失敗的回傳
@@ -245,17 +244,98 @@ GET /api/market/candlesticks?symbol=ETH&timespan=1m&limit=50
     "code":  "00000000",
     "message": "list Candlestick Data",
     "payload": [
-  {
-    "x": "Tue Mar 14 2023 16:45:17 GMT+0800 (China Standard Time)",
-    "y": [
-      1620.74,
-      1620.67,
-      1544.09,
-      1589.73
+        {
+            "x": "Tue Mar 14 2023 16:45:17 GMT+0800 (China Standard Time)",
+            "y": [
+                1620.74,
+                1620.67,
+                1544.09,
+                1589.73
+            ]
+        },
+        {
+            "x": "Tue Mar 14 2023 16:46:17 GMT+0800 (China Standard Time)",
+            "y": [
+                1620.74,
+                1620.67,
+                1544.09,
+                1589.73
+            ]
+        },
+        {
+            "x": "Tue Mar 14 2023 16:47:17 GMT+0800 (China Standard Time)",
+            "y": [
+                1620.74,
+                1620.67,
+                1544.09,
+                1589.73
+            ]
+        },
+        {
+            "x": "Tue Mar 14 2023 16:48:17 GMT+0800 (China Standard Time)",
+            "y": [
+                1620.74,
+                1620.67,
+                1544.09,
+                1589.73
+            ]
+        },
+        {
+            "x": "Tue Mar 14 2023 16:49:17 GMT+0800 (China Standard Time)",
+            "y": [
+                1620.74,
+                1620.67,
+                1544.09,
+                1589.73
+            ]
+        },
+        {
+            "x": "Tue Mar 14 2023 16:50:17 GMT+0800 (China Standard Time)",
+            "y": [
+                1620.74,
+                1620.67,
+                1544.09,
+                1589.73
+            ]
+        },
+        {
+            "x": "Tue Mar 14 2023 16:51:17 GMT+0800 (China Standard Time)",
+            "y": [
+                1620.74,
+                1620.67,
+                1544.09,
+                1589.73
+            ]
+        },
+        {
+            "x": "Tue Mar 14 2023 16:52:17 GMT+0800 (China Standard Time)",
+            "y": [
+                1620.74,
+                1620.67,
+                1544.09,
+                1589.73
+            ]
+        },
+        {
+            "x": "Tue Mar 14 2023 16:53:17 GMT+0800 (China Standard Time)",
+            "y": [
+                1620.74,
+                1620.67,
+                1544.09,
+                1589.73
+            ]
+        },
+        {
+            "x": "Tue Mar 14 2023 16:54:17 GMT+0800 (China Standard Time)",
+            "y": [
+                1620.74,
+                1620.67,
+                1544.09,
+                1589.73
+            ]
+        },
+        
     ]
-  },
-  ...
-]
 }
 ```
 - 失敗的回傳
@@ -274,17 +354,17 @@ GET /api/market/candlesticks?symbol=ETH&timespan=1m&limit=50
 ## Request
 ### Request url
 ```typescript
-
+GET /api/market/quotaion
 ```
 ### Parameters
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
-
+| symbol    | string  | ticker id   | true     | ETH |
 
 ### Request Example
 
 ```typescript
-
+GET /api/market/quotaion?symbol=ETH
 ```
 ## Response
 
@@ -296,7 +376,7 @@ GET /api/market/candlesticks?symbol=ETH&timespan=1m&limit=50
 | success  | boolean   | request 成功或失敗 |
 | code     | string    | response code |
 | message  | string    | description of response data |
-| payload  | - \| null| response data |
+| payload  | IQuotation \| null| response data |
 
 ### Response Example
 - 成功的回傳
@@ -305,10 +385,15 @@ GET /api/market/candlesticks?symbol=ETH&timespan=1m&limit=50
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": true,
     "code":  "00000000",
-    "message": -,
-    "payload": -,
-  ...
-]
+    "message": "get quotation of ticker",
+    "payload": {
+        ticker: "ETH",
+        targetAsset: "USDT",
+        uniAsset: "ETH",
+        price: 15208.1,
+        deadline: 1678962340,
+        signature: '0x',
+  },
 }
 ```
 - 失敗的回傳
@@ -326,17 +411,19 @@ GET /api/market/candlesticks?symbol=ETH&timespan=1m&limit=50
 ## Request
 ### Request url
 ```typescript
-
+GET /api/market/tickerhistory
 ```
 ### Parameters
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
-
+| symbol    | string  | ticker id   | true     | ETH |
+| timespan  | string  | current support timespan: 1m/3m/5m/15m/30m/1H/4H/12H/1D | false | 1m |
+| limit     | integer | maximum length of candlestick data. maximum: 50, minimum: 0. | false | 50 |
 
 ### Request Example
 
 ```typescript
-
+GET /api/market/tickerhistory?symbol=ETH&timespan=1m&limit=50
 ```
 ## Response
 
@@ -348,7 +435,7 @@ GET /api/market/candlesticks?symbol=ETH&timespan=1m&limit=50
 | success  | boolean   | request 成功或失敗 |
 | code     | string    | response code |
 | message  | string    | description of response data |
-| payload  | - \| null| response data |
+| payload  | ITickerHistory[] \| null| response data |
 
 ### Response Example
 - 成功的回傳
@@ -357,10 +444,49 @@ GET /api/market/candlesticks?symbol=ETH&timespan=1m&limit=50
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": true,
     "code":  "00000000",
-    "message": -,
-    "payload": -,
-  ...
-]
+    "message": "list history of ticker's open price",
+    "payload": [
+        {
+            data: "Thu Mar 16 2023 18:25:30 GMT+0800 (China Standard Time)",
+            open: "15208.1"
+        },
+        {
+            data: "Thu Mar 16 2023 18:26:30 GMT+0800 (China Standard Time)",
+            open: "15208.1"
+        },
+        {
+            data: "Thu Mar 16 2023 18:27:30 GMT+0800 (China Standard Time)",
+            open: "15218.1"
+        },
+        {
+            data: "Thu Mar 16 2023 18:28:30 GMT+0800 (China Standard Time)",
+            open: "15218.1"
+        },
+        {
+            data: "Thu Mar 16 2023 18:29:30 GMT+0800 (China Standard Time)",
+            open: "15218.1"
+        },
+        {
+            data: "Thu Mar 16 2023 18:30:30 GMT+0800 (China Standard Time)",
+            open: "15218.1"
+        },
+        {
+            data: "Thu Mar 16 2023 18:31:30 GMT+0800 (China Standard Time)",
+            open: "15218.1"
+        },
+        {
+            data: "Thu Mar 16 2023 18:32:30 GMT+0800 (China Standard Time)",
+            open: "15218.1"
+        },
+        {
+            data: "Thu Mar 16 2023 18:33:30 GMT+0800 (China Standard Time)",
+            open: "15218.1"
+        },
+        {
+            data: "Thu Mar 16 2023 18:34:30 GMT+0800 (China Standard Time)",
+            open: "15218.1"
+        },
+    ],
 }
 ```
 - 失敗的回傳
