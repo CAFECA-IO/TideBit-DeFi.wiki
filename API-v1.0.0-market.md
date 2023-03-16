@@ -1,6 +1,8 @@
-## listTickers
+# listTickers
  - description: available tickers provide by TideBit-DeFi, all tickers' base unit is USDT
-### HTTP Request
+ 
+## Request
+### Request url
 ```typescript
 GET /api/market/tickers
 ```
@@ -15,9 +17,8 @@ list available tickers
 ```typescript
 GET /api/market/tickers?limit=50&timespan=1m
 ```
-### Response
-
-#### Response Parameters
+## Response
+### Response Parameters
 
 | name     | type      | description |
 | -------- | --------- | ----------- |
@@ -26,7 +27,7 @@ GET /api/market/tickers?limit=50&timespan=1m
 | code     | string    | response code |
 | message  | string    | description of response data |
 | payload  | (ITickerData)[] \| null| response data |
-#### Response Example
+### Response Example
 - 成功的回傳
 ```json
 {
@@ -89,9 +90,11 @@ GET /api/market/tickers?limit=50&timespan=1m
 }
 ```
 
-## listDepositCryptocurrencies
+
+# listDepositCryptocurrencies
  - description: depositable currencies provided by TideBit-DeFi
-### HTTP Request
+## Request
+### Request url
 ```typescript=
 GET /api/market/deposits-currency
 ```
@@ -101,9 +104,9 @@ list Deposit Cryptocurrencies
 ```typescript=
 GET /api/market/deposits-currency
 ```
-### Response
+## Response
 
-#### Response Parameters
+### Response Parameters
 
 | name     | type      | description |
 | -------- | --------- | ----------- |
@@ -113,7 +116,7 @@ GET /api/market/deposits-currency
 | message  | string    | description of response data |
 | payload  | (ICryptocurrency)[] \| null| response data |
 
-#### Response Example
+### Response Example
 - 成功的回傳
 ```json
 {
@@ -145,9 +148,10 @@ GET /api/market/deposits-currency
 }
 ```
 
-## listWithdrawCryptocurrencies
+# listWithdrawCryptocurrencies
  - description: withdrawable currencies provided by TideBit-DeFi
-### HTTP Request
+## Request
+### Request url
 ```typescript=
 GET /api/market/withdraws-currency
 ```
@@ -156,9 +160,9 @@ list Withdraw Cryptocurrencies
 ```typescript=
 GET /api/market/withdraws-currency
 ```
-### Response
+## Response
 
-#### Response Parameters
+### Response Parameters
 
 | name     | type      | description |
 | -------- | --------- | ----------- |
@@ -168,7 +172,7 @@ GET /api/market/withdraws-currency
 | message  | string    | description of response data |
 | payload  | (ICryptocurrency)[] \| null| response data |
 
-#### Response Example
+### Response Example
 - 成功的回傳
 ```json
 {
@@ -201,9 +205,10 @@ GET /api/market/withdraws-currency
 }
 ```
 
-## getCandlestickData
+# getCandlestickData
  - description: Retrieve the candlestick chart data of a ticker. Charts are returned in groups based on the requested bar.
-### HTTP Request
+## Request
+### Request url
 ```typescript
 GET /api/market/candlesticks?symbol=ETH
 ```
@@ -219,9 +224,9 @@ get Candlestick Data
 ```typescript
 GET /api/market/candlesticks?symbol=ETH&timespan=1m&limit=50
 ```
-### Response
+## Response
 
-#### Response Parameters
+### Response Parameters
 
 | name     | type      | description |
 | -------- | --------- | ----------- |
@@ -231,7 +236,7 @@ GET /api/market/candlesticks?symbol=ETH&timespan=1m&limit=50
 | message  | string    | description of response data |
 | payload  | (ICandlestickData)[] \| null| response data |
 
-#### Response Example
+### Response Example
 - 成功的回傳
 ```json
 {
@@ -264,9 +269,10 @@ GET /api/market/candlesticks?symbol=ETH&timespan=1m&limit=50
 }
 ```
 
-## getCFDQuotation
+# getCFDQuotation
 - description: 
-### HTTP Request
+## Request
+### Request url
 ```typescript
 
 ```
@@ -280,9 +286,9 @@ GET /api/market/candlesticks?symbol=ETH&timespan=1m&limit=50
 ```typescript
 
 ```
-### Response
+## Response
 
-#### Response Parameters
+### Response Parameters
 
 | name     | type      | description |
 | -------- | --------- | ----------- |
@@ -292,7 +298,7 @@ GET /api/market/candlesticks?symbol=ETH&timespan=1m&limit=50
 | message  | string    | description of response data |
 | payload  | - \| null| response data |
 
-#### Response Example
+### Response Example
 - 成功的回傳
 ```json
 {
@@ -315,9 +321,10 @@ GET /api/market/candlesticks?symbol=ETH&timespan=1m&limit=50
     "payload": null
 }
 ```
-## getTickerHistory
+# getTickerHistory
 - description: 
-### HTTP Request
+## Request
+### Request url
 ```typescript
 
 ```
@@ -331,9 +338,9 @@ GET /api/market/candlesticks?symbol=ETH&timespan=1m&limit=50
 ```typescript
 
 ```
-### Response
+## Response
 
-#### Response Parameters
+### Response Parameters
 
 | name     | type      | description |
 | -------- | --------- | ----------- |
@@ -343,7 +350,7 @@ GET /api/market/candlesticks?symbol=ETH&timespan=1m&limit=50
 | message  | string    | description of response data |
 | payload  | - \| null| response data |
 
-#### Response Example
+### Response Example
 - 成功的回傳
 ```json
 {
