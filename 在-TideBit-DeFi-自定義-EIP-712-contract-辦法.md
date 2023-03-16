@@ -140,4 +140,5 @@ const CFDOrderCreate: IEIP712Data = {
   },
 };
 ```
-
+# Ref
+- [eip712-typedsign-theory-implementation](https://github.com/CAFECA-IO/KnowledgeManagement/blob/master/eip712-typedsign-theory-implementation.md)
