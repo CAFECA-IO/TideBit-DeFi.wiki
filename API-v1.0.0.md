@@ -1,4 +1,3 @@
-# TideBit-DeFi API v1.0.0
 # 統一的Response格式
 ```json
 {
