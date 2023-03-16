@@ -38,7 +38,6 @@ GET /api/news?limit=50
     "code":  "00000000",
     "message": "list news",
     "payload": [],
-]
 }
 ```
 - 失敗的回傳
@@ -89,7 +88,6 @@ GET /api/news/new20230316_001
     "code":  "00000000",
     "message": "Get news by id",
     "payload": {},
-]
 }
 ```
 - 失敗的回傳
@@ -142,7 +140,6 @@ GET /api/courses
     "code":  "00000000",
     "message": "list courses",
     "payload": [],
-]
 }
 ```
 - 失敗的回傳
@@ -193,7 +190,6 @@ GET /api/courses/course20230316_001
     "code":  "00000000",
     "message": "get course by id",
     "payload": {},
-]
 }
 ```
 - 失敗的回傳
@@ -245,7 +241,6 @@ GET /api/notifications
     "code":  "00000000",
     "message": "List Notifications",
     "payload": [],
-]
 }
 ```
 - 失敗的回傳
@@ -296,7 +291,6 @@ GET /api/notifications/N20230316_001
     "code":  "00000000",
     "message": "get notification by id",
     "payload": {},
-]
 }
 ```
 - 失敗的回傳
@@ -347,7 +341,6 @@ GET /api/faqs
     "code":  "00000000",
     "message": "list FAQs",
     "payload": [],
-]
 }
 ```
 - 失敗的回傳
@@ -398,7 +391,6 @@ GET /api/faqs/FAQ20230317_001
     "code":  "00000000",
     "message": "get FAQs by id",
     "payload": {},
-]
 }
 ```
 - 失敗的回傳
@@ -448,7 +440,6 @@ POST /api/issues
     "code":  "00000000",
     "message": -,
     "payload": -,
-]
 }
 ```
 - 失敗的回傳
@@ -501,7 +492,6 @@ GET /api/jobs
     "code":  "00000000",
     "message": "list Jobs",
     "payload": [],
-]
 }
 ```
 - 失敗的回傳
@@ -551,7 +541,6 @@ GET /api/jobs/TBEJob20230317_001
     "code":  "00000000",
     "message": "Get Job Details by id",
     "payload": {},
-]
 }
 ```
 - 失敗的回傳
@@ -601,7 +590,6 @@ POST /api/jobs/TBEJob20230317_001
     "code":  "00000000",
     "message": "result of apply a job",
     "payload": true,
-]
 }
 ```
 - 失敗的回傳
