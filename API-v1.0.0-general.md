@@ -38,7 +38,6 @@ GET /api/news?limit=50
     "code":  "00000000",
     "message": "list news",
     "payload": [],
-  ...
 ]
 }
 ```
@@ -90,7 +89,6 @@ GET /api/news/new20230316_001
     "code":  "00000000",
     "message": "Get news by id",
     "payload": {},
-  ...
 ]
 }
 ```
@@ -144,7 +142,6 @@ GET /api/courses
     "code":  "00000000",
     "message": "list courses",
     "payload": [],
-  ...
 ]
 }
 ```
@@ -196,7 +193,6 @@ GET /api/courses/course20230316_001
     "code":  "00000000",
     "message": "get course by id",
     "payload": {},
-  ...
 ]
 }
 ```
@@ -249,7 +245,6 @@ GET /api/notifications
     "code":  "00000000",
     "message": "List Notifications",
     "payload": [],
-  ...
 ]
 }
 ```
@@ -301,7 +296,6 @@ GET /api/notifications/N20230316_001
     "code":  "00000000",
     "message": "get notification by id",
     "payload": {},
-  ...
 ]
 }
 ```
@@ -353,7 +347,6 @@ GET /api/faqs
     "code":  "00000000",
     "message": "list FAQs",
     "payload": [],
-  ...
 ]
 }
 ```
@@ -405,7 +398,6 @@ GET /api/faqs/FAQ20230317_001
     "code":  "00000000",
     "message": "get FAQs by id",
     "payload": {},
-  ...
 ]
 }
 ```
@@ -456,7 +448,6 @@ POST /api/issues
     "code":  "00000000",
     "message": -,
     "payload": -,
-  ...
 ]
 }
 ```
@@ -510,7 +501,6 @@ GET /api/jobs
     "code":  "00000000",
     "message": "list Jobs",
     "payload": [],
-  ...
 ]
 }
 ```
@@ -561,7 +551,6 @@ GET /api/jobs/TBEJob20230317_001
     "code":  "00000000",
     "message": "Get Job Details by id",
     "payload": {},
-  ...
 ]
 }
 ```
@@ -612,7 +601,6 @@ POST /api/jobs/TBEJob20230317_001
     "code":  "00000000",
     "message": "result of apply a job",
     "payload": true,
-  ...
 ]
 }
 ```
