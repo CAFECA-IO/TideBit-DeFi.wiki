@@ -22,11 +22,6 @@ interface IDomain {
 - primaryType: Refers to the keys of the *types* object below.
 
 ## types
-- Definition of typed structured data
-- type member類型可以是 atomic type、dynamic type 或者 reference type。
-- atomic type 有：bytes1到bytes32，uint8到uint256，int8到int256，bool和address
-- 定義 primary type 及 primary type 裡面用到的 reference type 
-
 ### interface of types
 ```typescript=
 interface ITypes {
@@ -41,8 +36,18 @@ interface IType {
   optional?: boolean;
 }
 ```
+- Definition of typed structured data
+- type member類型可以是 atomic type、dynamic type 或者 reference type。
+- atomic type 有：bytes1到bytes32，uint8到uint256，int8到int256，bool和address
+- 定義 primary type 及 primary type 裡面用到的 reference type 
 
 ## message
+### IJSON
+```typescript=
+message: IJSON;
+
+type IJSON = string | number | boolean | null | IJSON[] | {[key: string]: IJSON};
+```
  - 根據 primary type 定義的 object
  - 如果有 optional 的參數：
     - 將 type: string 的 default 值設為 '' (空字串)
@@ -136,10 +141,3 @@ const CFDOrderCreate: IEIP712Data = {
 };
 ```
 
-
-
-
-## IJSON
-```typescript=
-type IJSON = string | number | boolean | null | IJSON[] | {[key: string]: IJSON};
-```
