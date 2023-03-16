@@ -132,19 +132,26 @@ GET /api/user/histories?limit=100
 ```
 
 # addFavoriteTickers
- - descriptions:
+ - descriptions: add user's favorite tickers, and store as array of string
 ## Request
 ### Request url
 ```typescript
-PUT /api/users/tickers
+PUT /api/user/tickers
 ```
 ### body
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
+| ticker    | string  | ticker id   | true     | -       |
+| starred   | boolean | if true add favorite, else remove favorite | true      | true       |
 
 ### Request Example
 ```typescript
+PUT /api/user/tickers
 
+const body = {
+    ticker: 'ETH',
+    starred: true
+}
 ```
 ## Response
 ### Response Parameters
@@ -155,7 +162,7 @@ PUT /api/users/tickers
 | success  | boolean   | request 成功或失敗 |
 | code     | string    | response code |
 | message  | string    | description of response data |
-| payload  | ITickerData[]      | response data |
+| payload  | string[]      | response data |
 
 ### Response Example
 - 成功的回傳
@@ -164,10 +171,8 @@ PUT /api/users/tickers
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": true,
     "code":  "00000000",
-    "message": -,
-    "payload": -,
-  ...
-]
+    "message": "User favorite tickers",
+    "payload": ["ETH"]
 }
 ```
 - 失敗的回傳
@@ -176,25 +181,32 @@ PUT /api/users/tickers
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": false,
     "code":  "09000000",
-    "message": "bad input parameterr",
+    "message": "bad input parameter",
     "payload": null
 }
 ```
 
 # removeFavoriteTickers
- - descriptions:
+ - descriptions: remove user's favorite tickers from array of string
 ## Request
 ### Request url
 ```typescript
-PUT /api/users/tickers
+PUT /api/user/tickers
 ```
 ### body
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
+| ticker    | string  | ticker id   | true     | -       |
+| starred   | boolean | if true add favorite, else remove favorite | true      | false       |
 
 ### Request Example
 ```typescript
+PUT /api/user/tickers
 
+const body = {
+    ticker: 'ETH',
+    starred: false
+}
 ```
 ## Response
 ### Response Parameters
@@ -205,7 +217,7 @@ PUT /api/users/tickers
 | success  | boolean   | request 成功或失敗 |
 | code     | string    | response code |
 | message  | string    | description of response data |
-| payload  | ITickerData[]      | response data |
+| payload  | string[]      | response data |
 
 ### Response Example
 - 成功的回傳
@@ -214,8 +226,8 @@ PUT /api/users/tickers
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": true,
     "code":  "00000000",
-    "message": -,
-    "payload": -,
+    "message": "User favorite tickers",
+    "payload": [],
   ...
 ]
 }
@@ -226,17 +238,17 @@ PUT /api/users/tickers
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": false,
     "code":  "09000000",
-    "message": "bad input parameterr",
+    "message": "bad input parameter",
     "payload": null
 }
 ```
 
 # listBalances
- - descriptions:
+ - descriptions: list user balances in TideBit-DeFi
 ## Request
 ### Request url
 ```typescript
-GET /api/users/balances
+GET /api/user/balances
 ```
 ### Parameters
 | name      | type    | description | required | default |
@@ -244,7 +256,7 @@ GET /api/users/balances
 
 ### Request Example
 ```typescript
-
+GET /api/user/balances
 ```
 ## Response
 ### Response Parameters
@@ -264,8 +276,24 @@ GET /api/users/balances
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": true,
     "code":  "00000000",
-    "message": -,
-    "payload": -,
+    "message": "user balances",
+    "payload": [
+        {
+            currency: "ETH",
+            available: 71.92,
+            locked: 12.1;
+        },
+        {
+            currency: "BTC",
+            available: 1.92,
+            locked: 0;
+        },
+        {
+            currency: "USDT",
+            available: 138.23,
+            locked: 80.44;
+        }
+    ],
   ...
 ]
 }
@@ -276,25 +304,26 @@ GET /api/users/balances
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": false,
     "code":  "09000000",
-    "message": "bad input parameterr",
+    "message": "bad input parameter",
     "payload": null
 }
 ```
 
 # sendEmailCode
-- description: 
+- description: verify user email send code to user
 ## Request
 ### Request url
 ```typescript
-
+GET /api/user/code
 ```
 ### Parameters
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
+| email     | string  | user email  | true     | -       |
 
 ### Request Example
 ```typescript
-
+GET /api/user/code?email="emily.liang@mermer.cc"
 ```
 
 ## Response
@@ -307,7 +336,7 @@ GET /api/users/balances
 | success  | boolean   | request 成功或失敗 |
 | code     | string    | response code |
 | message  | string    | description of response data |
-| payload  | - \| null| response data |
+| payload  | boolean \| null| response data, if is true, send code to email successfully, otherwise fail to send code to user email |
 
 ### Response Example
 - 成功的回傳
@@ -316,8 +345,8 @@ GET /api/users/balances
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": true,
     "code":  "00000000",
-    "message": -,
-    "payload": -,
+    "message": "result of send verify email code",
+    "payload": ture,
   ...
 ]
 }
@@ -328,25 +357,31 @@ GET /api/users/balances
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": false,
     "code":  "09000000",
-    "message": "bad input parameterr",
+    "message": "bad input parameter",
     "payload": null
 }
 ```
 # connectEmail
-- description: 
+- description: connet user's wallet with user's email in TideBit-DeFi system
 ## Request
 ### Request url
 ```typescript
-
+POST /api/user/email
 ```
-### Parameters
-| name      | type    | description | required | default |
-| --------  | ------- | ----------- | -------- | ------- |
-
+### body
+| name      | type    | description  | required | default |
+| --------  | ------- | ------------ | -------- | ------- |
+| email     | string  | user email   | true     | -       |
+| code      | string  | 8-digit code | true     | -       |
 
 ### Request Example
 ```typescript
+POST /api/user/email
 
+const body = {
+    email = ,
+    code = "36521478"
+}
 ```
 ## Response
 
@@ -358,7 +393,7 @@ GET /api/users/balances
 | success  | boolean   | request 成功或失敗 |
 | code     | string    | response code |
 | message  | string    | description of response data |
-| payload  | - \| null| response data |
+| payload  | boolean \| null| response data, result of connect wallet with email |
 
 ### Response Example
 - 成功的回傳
@@ -367,8 +402,8 @@ GET /api/users/balances
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": true,
     "code":  "00000000",
-    "message": -,
-    "payload": -,
+    "message": "result of connect wallet with email",
+    "payload": true,
   ...
 ]
 }
@@ -379,25 +414,32 @@ GET /api/users/balances
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": false,
     "code":  "09000000",
-    "message": "bad input parameterr",
+    "message": "bad input parameter",
     "payload": null
 }
 ```
-# toggleEmailNotifications
-- description: 
+# subscribeEmailNotifications
+- description: subscribe email notifications or unsubcrible
 ## Request
 ### Request url
 ```typescript
-
+PUT /api/user/subscrible
 ```
-### Parameters
+### body
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
+| type      | string  | can be EMAIL_NOTIFICATIONS or NEWS_LETTERS | true | EMAIL_NOTIFICATIONS |
+| subscrible      | boolean  | true is subscribe, false is unsubcribe | true | true |
 
 
 ### Request Example
 ```typescript
+PUT /api/user/subscrible
 
+const body = {
+    type: "EMAIL_NOTIFICATIONS",
+    subcribe: true
+}
 ```
 ## Response
 
@@ -409,7 +451,7 @@ GET /api/users/balances
 | success  | boolean   | request 成功或失敗 |
 | code     | string    | response code |
 | message  | string    | description of response data |
-| payload  | - \| null| response data |
+| payload  | boolean \| null| response data |
 
 ### Response Example
 - 成功的回傳
@@ -418,7 +460,64 @@ GET /api/users/balances
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": true,
     "code":  "00000000",
-    "message": -,
+    "message": 'result of updating email notifications subscribled status',
+    "payload": true,
+  ...
+]
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "09000000",
+    "message": "bad input parameter",
+    "payload": null
+}
+```
+# subscribeNewsletters
+- description: subscribe news letters or unsubcrible
+### Request url
+```typescript
+PUT /api/user/subscrible
+```
+### body
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+| type      | string  | can be EMAIL_NOTIFICATIONS or NEWS_LETTERS | true | NEWS_LETTERS |
+| subscrible      | boolean  | true is subscribe, false is unsubcribe | true | true |
+
+
+### Request Example
+```typescript
+PUT /api/user/subscrible
+
+const body = {
+    type: "NEWS_LETTERS",
+    subcribe: true
+}
+```
+## Response
+
+### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | boolean \| null| response data |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": "result of updating news letters subscribled status",
     "payload": -,
   ...
 ]
@@ -430,25 +529,31 @@ GET /api/users/balances
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": false,
     "code":  "09000000",
-    "message": "bad input parameterr",
+    "message": "bad input parameter",
     "payload": null
 }
 ```
+
 # readNotification
-- description: 
+- description: add user read notification
 ## Request
 ### Request url
 ```typescript
-
+POST /api/user/notifications
 ```
-### Parameters
+### body
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
+| notificationId  | string | id of notification | true | - |
 
 
 ### Request Example
-```typescript
+```typescript!
+POST /api/user/notifications
 
+const body = {
+    notificationId: "N20230316_001"
+}
 ```
 ## Response
 
@@ -460,7 +565,7 @@ GET /api/users/balances
 | success  | boolean   | request 成功或失敗 |
 | code     | string    | response code |
 | message  | string    | description of response data |
-| payload  | - \| null| response data |
+| payload  | string[] \| null| response data, return list of notificationId that user has read  |
 
 ### Response Example
 - 成功的回傳
@@ -469,8 +574,8 @@ GET /api/users/balances
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": true,
     "code":  "00000000",
-    "message": -,
-    "payload": -,
+    "message": "list of notificationId that user has read",
+    "payload": ["N20230316_001"],
   ...
 ]
 }
@@ -481,7 +586,7 @@ GET /api/users/balances
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": false,
     "code":  "09000000",
-    "message": "bad input parameterr",
+    "message": "bad input parameter",
     "payload": null
 }
 ```
