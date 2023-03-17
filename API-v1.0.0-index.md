@@ -272,54 +272,85 @@ interface ICandlestickData {
 ## IBalance
 ```typescript=
 interface IBalance {
-
+  currency: string;
+  available: number;
+  locked: number;
 }
 ```
 ## INotification
 ```typescript=
 interface INotification {
-
+  id: string;
+  timestamp: number;
+  title: string;
+  content: string;
+  duration: [number, number];
+  notificationLevel: INotificationLevel;
+  isRead: boolean;
+  public: boolean;
 }
 ```
-## ITickHistoryData
+## ITickerHistoryData
 ```typescript=
-interface ITickHistoryData {
-
+interface ITickerHistoryData {
+  date: Date;
+  open: number;
 }
 ```
 ## INews
 ```typescript=
 interface INews {
-
+  id: string;
+  date: Date;
+  title: string;
+  subtitle: string;
+  content: string;
 }
 ```
 ## ICourse
 ```typescript=
 interface ICourse {
-
+  id: string;
+  date: Date;
+  title: string;
+  subtitle: string;
+  description: string;
+  url: string;
 }
 ```
 ## IIssue
 ```typescript=
 interface IIssue {
-
+  id: string;
+  date: Date;
+  title: string;
+  subtitle: string;
+  content: string;
 }
 ```
 ## ISubscribeData
 ```typescript=
 interface ISubscribeData {
-
+  type: "EMAIL_NOTIFICATIONS" | "NEWS_LETTERS";
+  subscribe: boolean;
 }
 ```
 ## ITBEJob
 ```typescript=
 interface ITBEJob {
-
+  id: string,
+  createDate: Date,
+  jobTitle: string,
+  location: string,
+  salary: string,
+  description: string,
 }
 ```
 ## IFAQs
 ```typescript=
 interface IFAQs {
-
+  id: string;
+  question: string;
+  answer: string
 }
 ```
