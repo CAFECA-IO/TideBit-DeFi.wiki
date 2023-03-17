@@ -39,6 +39,7 @@ interface IType {
 - Definition of typed structured data
 - type member類型可以是 atomic type、dynamic type 或者 reference type。
 - atomic type 有：bytes1到bytes32，uint8到uint256，int8到int256，bool和address
+- dynamic type 有bytes和string。
 - 定義 primary type 及 primary type 裡面用到的 reference type 
 
 ## message
