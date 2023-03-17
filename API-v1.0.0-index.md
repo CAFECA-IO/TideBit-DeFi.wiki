@@ -324,6 +324,7 @@ interface IIssue {
   id: string;
   date: Date;
   title: string;
+  email: string;
   subtitle: string;
   content: string;
 }
