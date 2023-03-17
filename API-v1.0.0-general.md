@@ -1,5 +1,5 @@
 # listNews
-- description: 
+- description: list news provide by TideBit-DeFi
 ## Request
 ### Request url
 ```typescript
@@ -37,7 +37,15 @@ GET /api/news?limit=50
     "success": true,
     "code":  "00000000",
     "message": "list news",
-    "payload": [],
+    "payload": [
+        {
+            "id": "new20230317_001",
+            "date": "Fri Mar 17 2023 15:24:26 GMT+0800 (China Standard Time)",
+            "title": "",
+            "subtitle": "",
+            "content": "",
+        }
+    ],
 }
 ```
 - 失敗的回傳
@@ -51,7 +59,7 @@ GET /api/news?limit=50
 }
 ```
 # getNews
-- description: 
+- description: get news provide by TideBit-DeFi by id
 ## Request
 ### Request url
 ```typescript
@@ -65,7 +73,7 @@ GET /api/news/[:id]
 ### Request Example
 
 ```typescript
-GET /api/news/new20230316_001
+GET /api/news/new20230317_001
 ```
 ## Response
 
@@ -87,7 +95,13 @@ GET /api/news/new20230316_001
     "success": true,
     "code":  "00000000",
     "message": "Get news by id",
-    "payload": {},
+    "payload": {
+        "id": "new20230317_001",
+        "date": "Fri Mar 17 2023 15:24:26 GMT+0800 (China Standard Time)",
+        "title": "",
+        "subtitle": "",
+        "content": "",
+    },
 }
 ```
 - 失敗的回傳
@@ -101,7 +115,7 @@ GET /api/news/new20230316_001
 }
 ```
 # listCourses
-- description: 
+- description: list courses provide by TideBit-DeFi
 ## Request
 ### Request url
 ```typescript
@@ -139,7 +153,16 @@ GET /api/courses
     "success": true,
     "code":  "00000000",
     "message": "list courses",
-    "payload": [],
+    "payload": [
+        {
+            "id": "course20230317_001",
+            "date": "Fri Mar 17 2023 15:24:26 GMT+0800 (China Standard Time)",
+            "title": "",
+            "subtitle": "",
+            "description": "",
+            "url": "",
+        }
+    ],
 }
 ```
 - 失敗的回傳
@@ -149,11 +172,20 @@ GET /api/courses
     "success": false,
     "code":  "09000000",
     "message": "bad input parameterr",
-    "payload": null
+    "payload": [
+        {
+            "id": "course20230317_001",
+            "date": "Fri Mar 17 2023 15:24:26 GMT+0800 (China Standard Time)",
+            "title": "",
+            "subtitle": "",
+            "description": "",
+            "url": "",
+        }
+    ]
 }
 ```
 # getCourse
-- description: 
+- description: get course by id
 ## Request
 ### Request url
 ```typescript
@@ -167,7 +199,7 @@ GET /api/courses/[:id]
 ### Request Example
 
 ```typescript
-GET /api/courses/course20230316_001
+GET /api/courses/course20230317_001
 ```
 ## Response
 
@@ -189,7 +221,14 @@ GET /api/courses/course20230316_001
     "success": true,
     "code":  "00000000",
     "message": "get course by id",
-    "payload": {},
+    "payload": {
+        "id": "course20230317_001",
+        "date": "Fri Mar 17 2023 15:24:26 GMT+0800 (China Standard Time)",
+        "title": "",
+        "subtitle": "",
+        "description": "",
+        "url": "",
+    },
 }
 ```
 - 失敗的回傳
@@ -240,7 +279,24 @@ GET /api/notifications
     "success": true,
     "code":  "00000000",
     "message": "List Notifications",
-    "payload": [],
+    "payload": [
+        {
+            "id": 'N20230317_001',
+            "title": 'Happy Birthday to TideBit',
+            "content": `Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor
+  invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et
+  accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata
+  sanctus est Lorem`,
+            "timestamp": 1679038219,
+            "duration": [
+                1672531200,
+                1680220800,
+            ],
+            "notificationLevel": "INFO",
+            "isRead": false,
+            "public": true,
+        }
+    ],
 }
 ```
 - 失敗的回傳
@@ -267,7 +323,7 @@ GET /api/notifications/[:id]
 
 ### Request Example
 ```typescript
-GET /api/notifications/N20230316_001
+GET /api/notifications/N20230317_001
 ```
 
 ## Response
@@ -290,7 +346,22 @@ GET /api/notifications/N20230316_001
     "success": true,
     "code":  "00000000",
     "message": "get notification by id",
-    "payload": {},
+    "payload": {
+        "id": 'N20230317_001',
+        "title": 'Happy Birthday to TideBit',
+        "content": `Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor
+  invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et
+  accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata
+  sanctus est Lorem`,
+        "timestamp": 1679038219,
+        "duration": [
+            1672531200,
+            1680220800,
+        ],
+        "notificationLevel": "INFO",
+        "isRead": false,
+        "public": true,
+    },
 }
 ```
 - 失敗的回傳
@@ -340,7 +411,13 @@ GET /api/faqs
     "success": true,
     "code":  "00000000",
     "message": "list FAQs",
-    "payload": [],
+    "payload": [
+        {
+            "id": "FAQ20230317_001",
+            "question": "",
+            "answer": "",
+        },
+    ],
 }
 ```
 - 失敗的回傳
@@ -390,7 +467,11 @@ GET /api/faqs/FAQ20230317_001
     "success": true,
     "code":  "00000000",
     "message": "get FAQs by id",
-    "payload": {},
+    "payload": {
+        "id": "FAQ20230317_001",
+        "question": "",
+        "answer": "",
+    },
 }
 ```
 - 失敗的回傳
@@ -410,7 +491,7 @@ GET /api/faqs/FAQ20230317_001
 ```typescript
 POST /api/issues
 ```
-### body
+### Parameters
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
 
@@ -418,6 +499,13 @@ POST /api/issues
 ### Request Example
 ```typescript
 POST /api/issues
+
+const issue = {
+    date: "Fri Mar 17 2023 15:24:26 GMT+0800 (China Standard Time)",
+    title: "",
+    subtitle: "",
+    content: "",
+}
 ```
 ## Response
 
@@ -429,7 +517,7 @@ POST /api/issues
 | success  | boolean   | request 成功或失敗 |
 | code     | string    | response code |
 | message  | string    | description of response data |
-| payload  | - \| null| response data |
+| payload  | IIssue \| null| response data |
 
 ### Response Example
 - 成功的回傳
@@ -438,8 +526,14 @@ POST /api/issues
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": true,
     "code":  "00000000",
-    "message": -,
-    "payload": -,
+    "message": "result of report issue",
+    "payload": {
+        "id": "TBEIssue20230317_001",
+        "date": "Fri Mar 17 2023 15:24:26 GMT+0800 (China Standard Time)",
+        "title": "",
+        "subtitle": "",
+        "content": "", 
+    },
 }
 ```
 - 失敗的回傳
@@ -491,7 +585,16 @@ GET /api/jobs
     "success": true,
     "code":  "00000000",
     "message": "list Jobs",
-    "payload": [],
+    "payload": [
+        {
+            "id": "TBEJob20230317_001",
+            "createDate": "Fri Mar 17 2023 15:24:26 GMT+0800 (China Standard Time)",
+            "jobTitle": "",
+            "location": "",
+            "salary": "",
+            "description": "",
+        }
+    ],
 }
 ```
 - 失敗的回傳
@@ -540,7 +643,14 @@ GET /api/jobs/TBEJob20230317_001
     "success": true,
     "code":  "00000000",
     "message": "Get Job Details by id",
-    "payload": {},
+    "payload": {
+        "id": "TBEJob20230317_001",
+        "createDate": "Fri Mar 17 2023 15:24:26 GMT+0800 (China Standard Time)",
+        "jobTitle": "",
+        "location": "",
+        "salary": "",
+        "description": "",
+    },
 }
 ```
 - 失敗的回傳
@@ -560,14 +670,25 @@ GET /api/jobs/TBEJob20230317_001
 ```typescript
 POST /api/jobs/[:id]
 ```
-### body
+### Parameters
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
+| name  | string | name of applicant | true | ------- |
+| applyDate  | Date | apply date | true | ------- |
+| email  | string | email of applicant | true | ------- |
+| cv  | string | cv | true | ------- |
 
 
 ### Request Example
 ```typescript
 POST /api/jobs/TBEJob20230317_001
+
+const body = {
+    name: "Emily Liang",
+    applyDate: "Fri Mar 17 2023 15:24:26 GMT+0800 (China Standard Time)",
+    email: "emily.liang@mermer.cc",
+    cv: ""
+}
 ```
 ## Response
 
