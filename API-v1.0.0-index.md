@@ -270,3 +270,57 @@ interface ICandlestickData {
   close: number;
 }
 ```
+## IBalance
+```typescript=
+interface IBalance {
+
+}
+```
+## INotification
+```typescript=
+interface INotification {
+
+}
+```
+## ITickHistoryData
+```typescript=
+interface ITickHistoryData {
+
+}
+```
+## INews
+```typescript=
+interface INews {
+
+}
+```
+## ICourse
+```typescript=
+interface ICourse {
+
+}
+```
+## IIssue
+```typescript=
+interface IIssue {
+
+}
+```
+## ISubscribeData
+```typescript=
+interface ISubscribeData {
+
+}
+```
+## ITBEJob
+```typescript=
+interface ITBEJob {
+
+}
+```
+## IFAQs
+```typescript=
+interface IFAQs {
+
+}
+```
