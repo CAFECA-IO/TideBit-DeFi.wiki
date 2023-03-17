@@ -663,7 +663,7 @@ POST /api/user/notifications
 ### body
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
-| notificationId  | string | id of notification | true | - |
+| notificationIds  | string[] | array of notification id | true | - |
 
 
 ### Request Example
@@ -671,7 +671,9 @@ POST /api/user/notifications
 POST /api/user/notifications
 
 const body = {
-    notificationId: "N20230316_001"
+    notificationId: [
+        "N20230316_001"
+    ]
 }
 ```
 ## Response
