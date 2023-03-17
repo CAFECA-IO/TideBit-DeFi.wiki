@@ -37,7 +37,6 @@
 - [closeCFDTrade](https://github.com/CAFECA-IO/TideBit-DeFi/wiki/API-v1.0.0-trades#closeCFDTrade)
 - [listDepositTrades](https://github.com/CAFECA-IO/TideBit-DeFi/wiki/API-v1.0.0-trades#listDepositTrades)
 - [createDepositTrades](https://github.com/CAFECA-IO/TideBit-DeFi/wiki/API-v1.0.0-trades#createDepositTrades)
-- [createDepositTrades](https://github.com/CAFECA-IO/TideBit-DeFi/wiki/API-v1.0.0-trades#createDepositTrades)
 - [listWithdrawTrades](https://github.com/CAFECA-IO/TideBit-DeFi/wiki/API-v1.0.0-trades#listWithdrawTrades)
 - [createWithdrawTrades](https://github.com/CAFECA-IO/TideBit-DeFi/wiki/API-v1.0.0-trades#createWithdrawTrades)
 ## GeneralContext
