@@ -491,10 +491,10 @@ GET /api/faqs/FAQ20230317_001
 ```typescript
 POST /api/issues
 ```
-### Parameters
+### body
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
-
+| issue  | IIssue | report content | true | ------- |
 
 ### Request Example
 ```typescript
@@ -502,6 +502,7 @@ POST /api/issues
 
 const issue = {
     date: "Fri Mar 17 2023 15:24:26 GMT+0800 (China Standard Time)",
+    email: "emily.liang@mermer.cc",
     title: "",
     subtitle: "",
     content: "",
@@ -530,6 +531,7 @@ const issue = {
     "payload": {
         "id": "TBEIssue20230317_001",
         "date": "Fri Mar 17 2023 15:24:26 GMT+0800 (China Standard Time)",
+        "email": "emily.liang@mermer.cc",
         "title": "",
         "subtitle": "",
         "content": "", 
