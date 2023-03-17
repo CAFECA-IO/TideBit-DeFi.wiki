@@ -1,5 +1,5 @@
 # listCFDTrades
-- description: 
+- description: list user cfd trade, will return a list of acceptedCFDOrder
 ## Request
 ### Request url
 ```typescript
@@ -12,6 +12,7 @@ GET /api/trades/cfds
 | status    | string  | order status, status can be PROCESSING、SUCCESS、CANCELDED、FAILED, if state is undefined will return all status of cfd trades  | false  | --  |
 | state     | string  | order state, state can be OPENING、CLOSED、FREEZED, if state is undefined will return all state of cfd trades   | false  | --  |
 | limit     | integer | maximum length of cfds. maximum: 50, minimum: 0. | false | 50 |
+
 
 ### Request Example
 ```typescript
@@ -30,17 +31,48 @@ GET /api/trades/cfds?limit=100
 
 ### Response Example
 - 成功的回傳
-```json
+```json!
 {
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": true,
     "code":  "00000000",
-    "message": -,
-    "payload": -,
+    "message": "list user's cfd trades",
+    "payload":[
+        {
+            "id":"TBAcceptedCFD20230317ETH",
+            "ticker":"ETH",
+            "orderStatus":"SUCCESS",
+            "orderType":"CFD",
+            "state":"CLOSED",
+            "typeOfPosition":"BUY",
+            "targetAsset":"ETH",
+            "uniAsset":"USDT",
+            "openPrice":24058,
+            "amount":1.8,
+            "createTimestamp":1675299651,
+            "leverage":5,
+            "margin":{
+                "asset":"BTC",
+                "amount":714.92
+            },
+            "takeProfit":74521,
+            "stopLoss":25250,
+            "fee":0,
+            "guaranteedStop":false,
+            "guaranteedStopFee":0.77,
+            "liquidationPrice":19537,
+            "liquidationTime":1675386051,
+            "closePrice":19537,
+            "closeTimestamp":1675386051,
+            "closedType":"SCHEDULE",
+            "forcedClose":true,
+            "remark":""
+        }
+    ],
 }
 ```
 - 失敗的回傳
-```json
+```json=
 {
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": false,
@@ -50,7 +82,7 @@ GET /api/trades/cfds?limit=100
 }
 ```
 # getCFDTrade
-- description: 
+- description:  get user cfd trade by id
 ## Request
 ### Request url
 ```typescript
@@ -59,11 +91,11 @@ GET /api/trades/cfds/[:id]
 ### Parameters
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
-| state     | string  | --  | false  | --  |
+
 
 ### Request Example
 ```typescript
-GET /api/trades/cfds/20230316ETH
+GET /api/trades/cfds/TBAcceptedCFD20230317ETH
 ```
 ## Response
 ### Response Parameters
@@ -75,6 +107,7 @@ GET /api/trades/cfds/20230316ETH
 | code     | string    | response code |
 | message  | string    | description of response data |
 | payload  | IAcceptedCFDOrder \| null| response data |
+
 ### Response Example
 - 成功的回傳
 ```json
@@ -82,8 +115,37 @@ GET /api/trades/cfds/20230316ETH
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": true,
     "code":  "00000000",
-    "message": -,
-    "payload": -,
+    "message": "get user's cfd trades by id",
+    "payload":{
+        "id":"TBAcceptedCFD20230317ETH",
+        "ticker":"ETH",
+        "orderStatus":"SUCCESS",
+        "orderType":"CFD",
+        "state":"CLOSED",
+        "typeOfPosition":"BUY",
+        "targetAsset":"ETH",
+        "uniAsset":"USDT",
+        "openPrice":24058,
+        "amount":1.8,
+        "createTimestamp":1675299651,
+        "leverage":5,
+        "margin":{
+            "asset":"BTC",
+            "amount":714.92
+        },
+        "takeProfit":74521,
+        "stopLoss":25250,
+        "fee":0,
+        "guaranteedStop":false,
+        "guaranteedStopFee":0.77,
+        "liquidationPrice":19537,
+        "liquidationTime":1675386051,
+        "closePrice":19537,
+        "closeTimestamp":1675386051,
+        "closedType":"SCHEDULE",
+        "forcedClose":true,
+        "remark":""
+    }
 }
 ```
 - 失敗的回傳
@@ -97,7 +159,7 @@ GET /api/trades/cfds/20230316ETH
 }
 ```
 # createCFDTrade
-- description: 
+- description:  create cfd trade
 ## Request
 ### Request url
 ```typescript
@@ -106,10 +168,45 @@ POST /api/trades/cfds
 ### body
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
+| type      | string  | operation on CFD trade, can be CREATE、UPDATE、CLOSE | true | CREATE |
+| data      | IApplyCreateCFDOrderData  | create cfd data | true | - |
+| signature      | string  | signature of eip712 create CFD order contract | true | - |
 
 ### Request Example
-```typescript
+```typescript=
+POST /api/trades/cfds
 
+const body = {
+    type: "CREATE",
+    data: {
+        ticker: "ETH",
+        amount: 1.8,
+        typeOfPosition: "BUY",
+        leverage: 5,
+        price: 24058,
+        targetAsset: "ETH",
+        uniAsset: "USDT",
+        margin: {
+            asset: 'BTC', 
+            amount: 714.92,
+        },
+        stopLoss: 25250,
+        takeProfit: 74521,
+        fee: 0,
+        quotation: {
+            ticker: "ETH",
+            targetAsset: "ETH",
+            uniAsset: "USDT",
+            price: 19537,
+            deadline: 1675299666,
+            signature: '0x64ff12aefbd0fbf8e6dbfa88885b7126a96fc2e983edb7b14eafbe9cc13b89e456ed84696b5d350ae40b35e8b789abe62d6459082eb67a461c660b2435da098f21',
+        },
+        liquidationPrice: 19537,
+        liquidationTime: 1675386051,
+        remark: "",
+    },
+    signature: "0x75cc63d3fbd0fbf8e6dbfa88885b7126a96fc2e983edb7b14eafbe9cc13b89e456ed84696b5d350ae40b35e8b51c8a262d6459082eb67a461c660b2435da82da1b"
+}
 ```
 ## Response
 ### Response Parameters
@@ -128,8 +225,37 @@ POST /api/trades/cfds
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": true,
     "code":  "00000000",
-    "message": -,
-    "payload": -,
+    "message": "result of create CFD trade",
+    "payload":{
+        "id":"TBAcceptedCFD20230317ETH",
+        "ticker":"ETH",
+        "orderStatus":"PROCESSING",
+        "orderType":"CFD",
+        "state":"OPENING",
+        "typeOfPosition":"BUY",
+        "targetAsset":"ETH",
+        "uniAsset":"USDT",
+        "openPrice":24058,
+        "amount":1.8,
+        "createTimestamp":1675299651,
+        "leverage":5,
+        "margin":{
+            "asset":"BTC",
+            "amount":714.92
+        },
+        "takeProfit":74521,
+        "stopLoss":25250,
+        "fee":0,
+        "guaranteedStop":false,
+        "guaranteedStopFee":0.77,
+        "liquidationPrice":19537,
+        "liquidationTime":1675386051,
+        "closePrice":19537,
+        "closeTimestamp":1675386051,
+        "closedType":"SCHEDULE",
+        "forcedClose":true,
+        "remark":""
+    }
 }
 ```
 - 失敗的回傳
@@ -143,7 +269,7 @@ POST /api/trades/cfds
 }
 ```
 # updateCFDTrade
-- description: 
+- description: update cfd trade
 ## Request
 ### Request url
 ```typescript
@@ -152,11 +278,25 @@ PUT /api/trades/cfds/[:id]
 ### body
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
-| type      | string  | apply update CFD order| true | UPDATE |
+| type      | string  | operation on CFD trade, can be CREATE、UPDATE、CLOSE | true | UPDATE |
+| data      | IApplyUpdateCFDOrderData  | update cfd data | true | - |
+| signature      | string  | signature of eip712 update CFD order contract | true | - |
 
 ### Request Example
-```typescript
+```typescript=
+PUT /api/trades/cfds/TBAcceptedCFD20230317ETH
 
+const body = {
+    type: "UPDATE",
+    data: {
+        orderId: "TBAcceptedCFD20230317ETH",
+        takeProfit: 74521,
+        stopLoss: 25250,
+        guaranteedStop: false,
+        guaranteedStopFee: 0.77,
+    },
+    signature: "0x75cc63d3fbd0fbf8e6dbfa88885b7126a96fc2e983edb7b14eafbe9cc13b89e456ed84696b5d350ae40b35e8b51c8a262d6459082eb67a461c660b2435da82da1b"
+}
 ```
 ## Response
 ### Response Parameters
@@ -175,8 +315,37 @@ PUT /api/trades/cfds/[:id]
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": true,
     "code":  "00000000",
-    "message": -,
-    "payload": -,
+    "message": "result of update CFD trade",
+    "payload":{
+        "id":"c",
+        "ticker":"ETH",
+        "orderStatus":"PROCESSING",
+        "orderType":"CFD",
+        "state":"CLOSED",
+        "typeOfPosition":"BUY",
+        "targetAsset":"ETH",
+        "uniAsset":"USDT",
+        "openPrice":24058,
+        "amount":1.8,
+        "createTimestamp":1675299651,
+        "leverage":5,
+        "margin":{
+            "asset":"BTC",
+            "amount":714.92
+        },
+        "takeProfit":74521,
+        "stopLoss":25250,
+        "fee":0,
+        "guaranteedStop":false,
+        "guaranteedStopFee":0.77,
+        "liquidationPrice":19537,
+        "liquidationTime":1675386051,
+        "closePrice":19537,
+        "closeTimestamp":1675386051,
+        "closedType":"SCHEDULE",
+        "forcedClose":true,
+        "remark":""
+    }
 }
 ```
 - 失敗的回傳
@@ -190,7 +359,7 @@ PUT /api/trades/cfds/[:id]
 }
 ```
 # closeCFDTrade
-- description: 
+- description:  close cfd trade
 ## Request
 ### Request url
 ```typescript
@@ -199,11 +368,31 @@ PUT /api/trades/cfds/[:id]
 ### body
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
-| type      | string  | apply close CFD order| true | CLOSE |
+| type      | string  | operation on CFD trade, can be CREATE、UPDATE、CLOSE | true | CLOSE |
+| data      | IApplyCloseCFDOrderData  | close cfd data | true | - |
+| signature      | string  | signature of eip712 close CFD order contract | true | - |
+
 ### Request Example
+```typescript=
+PUT /api/trades/cfds/TBAcceptedCFD20230317ETH
 
-```typescript
-
+const body = {
+    type: "CLOSE",
+    data: {
+        orderId: "TBAcceptedCFD20230317ETH",
+        closePrice: 19537,
+        quotation: {
+            ticker: "ETH",
+            targetAsset: "ETH",
+            uniAsset: "USDT",
+            price: 19537,
+            deadline: 1675299666,
+            signature: '0x64ff12aefbd0fbf8e6dbfa88885b7126a96fc2e983edb7b14eafbe9cc13b89e456ed84696b5d350ae40b35e8b789abe62d6459082eb67a461c660b2435da098f21',
+        },
+        closeTimestamp: 1675386051,
+    },
+    signature: "0x75cc63d3fbd0fbf8e6dbfa88885b7126a96fc2e983edb7b14eafbe9cc13b89e456ed84696b5d350ae40b35e8b51c8a262d6459082eb67a461c660b2435da82da1b"
+}
 ```
 ## Response
 ### Response Parameters
@@ -222,8 +411,37 @@ PUT /api/trades/cfds/[:id]
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": true,
     "code":  "00000000",
-    "message": -,
-    "payload": -,
+    "message": "result of close CFD trade",
+    "payload":{
+        "id":"TBAcceptedCFD20230317ETH",
+        "ticker":"ETH",
+        "orderStatus":"PROCESSING",
+        "orderType":"CFD",
+        "state":"CLOSED",
+        "typeOfPosition":"BUY",
+        "targetAsset":"ETH",
+        "uniAsset":"USDT",
+        "openPrice":24058,
+        "amount":1.8,
+        "createTimestamp":1675299651,
+        "leverage":5,
+        "margin":{
+            "asset":"BTC",
+            "amount":714.92
+        },
+        "takeProfit":74521,
+        "stopLoss":25250,
+        "fee":0,
+        "guaranteedStop":false,
+        "guaranteedStopFee":0.77,
+        "liquidationPrice":19537,
+        "liquidationTime":1675386051,
+        "closePrice":19537,
+        "closeTimestamp":1675386051,
+        "closedType":"SCHEDULE",
+        "forcedClose":true,
+        "remark":""
+    }
 }
 ```
 - 失敗的回傳
@@ -237,7 +455,7 @@ PUT /api/trades/cfds/[:id]
 }
 ```
 # listDepositTrades
-- description: 
+- description: list user deposits, will return a list of acceptedDepositOrder
 ## Request
 ### Request url
 ```typescript
@@ -268,8 +486,20 @@ GET /api/trades/deposits
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": true,
     "code":  "00000000",
-    "message": -,
-    "payload": -,
+    "message": "list user deposits records",
+    "payload": [
+        {
+            "id": "TBAcceptedDeposit20230317ETH",
+            "orderType": "DEPOSIT",
+            "createTimestamp": 1679023233,
+            "orderStatus": "SUCCESS",
+            "targetAsset": "ETH",
+            "decimals": "18",
+            "targetAmount": "7.91",
+            "to": "0xb54898DB1250A6a629E5B566367E9C60a7Dd6C30",
+            "fee": "0",
+        }
+    ],
 }
 ```
 - 失敗的回傳
@@ -283,7 +513,7 @@ GET /api/trades/deposits
 }
 ```
 # createDepositTrades
-- description: 
+- description: create deposit trade
 
 ## Request
 ### Request url
@@ -293,10 +523,26 @@ POST /api/trades/deposits
 ### body
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
+| data      | IApplyDepositOrder  | create deposit data | true | - |
+| signature | string  | signature of deposit order | true | - |
+
 ### Request Example
+```typescript=
+POST /api/trades/deposits
 
-```typescript
-
+const body = {
+    data: {
+      orderType: "DEPOSIT",
+      createTimestamp: 1679023233,
+      targetAsset: "ETH",
+      targetAmount: 7.91,
+      decimals: 18,
+      to: "0xb54898DB1250A6a629E5B566367E9C60a7Dd6C30",
+      remark: "",
+      fee: 0,
+    },
+    signature: "0x75cc63d3fbd0fbf8e6dbfa88885b7126a96fc2e983edb7b14eafbe9cc13b89e456ed84696b5d350ae40b35e8b51c8a262d6459082eb67a461c660b2435da82da1b"
+}
 ```
 ## Response
 ### Response Parameters
@@ -315,8 +561,18 @@ POST /api/trades/deposits
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": true,
     "code":  "00000000",
-    "message": -,
-    "payload": -,
+    "message": "result of deposit trade",
+    "payload": {
+        "id": "TBAcceptedDeposit20230317ETH",
+        "orderType": "DEPOSIT",
+        "createTimestamp": 1679023233,
+        "orderStatus": "SUCCESS",
+        "targetAsset": "ETH",
+        "decimals": "18",
+        "targetAmount": "7.91",
+        "to": "0xb54898DB1250A6a629E5B566367E9C60a7Dd6C30",
+        "fee": "0",
+    },
 }
 ```
 - 失敗的回傳
@@ -330,7 +586,7 @@ POST /api/trades/deposits
 }
 ```
 # listWithdrawTrades
-- description: 
+- description: list user withdraws, will return a list of acceptedWithdrawOrder
 ## Request
 ### Request url
 ```typescript
@@ -376,7 +632,7 @@ GET /api/trades/withdraws
 }
 ```
 # createWithdrawTrades
-- description: 
+- description: create withdraw trade
 ## Request
 ### Request url
 ```typescript
@@ -385,10 +641,26 @@ POST /api/trades/withdraws
 ### body
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
+| data      | IApplyWithdrawOrder  | create cfd data | true | - |
+| signature      | string  | signature of eip712 withdraw order contract | true | - |
+
 ### Request Example
+```typescript=
+POST /api/trades/withdraws
 
-```typescript
-
+const body = {
+    data: {
+      orderType: "WITHDRAW",
+      createTimestamp: 1679023233,
+      targetAsset: "ETH",
+      targetAmount: 1,
+      decimals: 18,
+      to: "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+      remark: "",
+      fee: 0,
+    },
+    signature: "0x75cc63d3fbd0fbf8e6dbfa88885b7126a96fc2e983edb7b14eafbe9cc13b89e456ed84696b5d350ae40b35e8b51c8a262d6459082eb67a461c660b2435da82da1b"
+}
 ```
 ## Response
 ### Response Parameters
@@ -407,8 +679,18 @@ POST /api/trades/withdraws
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": true,
     "code":  "00000000",
-    "message": -,
-    "payload": -,
+    "message": "result of withdraw trade",
+    "payload": {
+        "id": "TBAcceptedWithdraw20230317ETH",
+        "orderType": "WITHDRAW",
+        "createTimestamp": "1679023233",
+        "targetAsset": "ETH",
+        "targetAmount": "1",
+        "decimals": "18",
+        "to": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+        "remark": "",
+        "fee": "0",
+    }
 }
 ```
 - 失敗的回傳
