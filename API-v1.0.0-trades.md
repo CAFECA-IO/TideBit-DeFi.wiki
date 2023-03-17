@@ -524,7 +524,6 @@ POST /api/trades/deposits
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
 | data      | IApplyDepositOrder  | create deposit data | true | - |
-| signature | string  | signature of deposit order | true | - |
 | txHash    | string  | transaction hash return from lunar | true | - |
 ### Request Example
 ```typescript=
@@ -541,8 +540,7 @@ const body = {
       remark: "",
       fee: 0,
     },
-    signature: "0x75cc63d3fbd0fbf8e6dbfa88885b7126a96fc2e983edb7b14eafbe9cc13b89e456ed84696b5d350ae40b35e8b51c8a262d6459082eb67a461c660b2435da82da1b",
-    txHash: "0x
+    txHash: "0x75cc63d3fbd0fbf8e6dbfa88885b7126a96fc2e983edb7b14eafbe9cc13b89e45"
 }
 ```
 ## Response
