@@ -310,16 +310,22 @@ GET /api/user/balances
 ## Request
 ### Request url
 ```typescript
-GET /api/user/code
+POST /api/user/code
 ```
-### Parameters
+### body
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
 | email     | string  | user email  | true     | -       |
+| hashcash  | string  | 8-digit-code  | true     | -       |
 
 ### Request Example
 ```typescript
-GET /api/user/code?email="emily.liang@mermer.cc"
+POST /api/user/code
+
+const body = {
+    email: "emily.liang@mermer.cc",
+    code: "10821569"
+}
 ```
 
 ## Response
@@ -373,8 +379,8 @@ POST /api/user/email
 POST /api/user/email
 
 const body = {
-    email = ,
-    code = "36521478"
+    email: "emily.liang@mermer.cc",
+    code: "36521478"
 }
 ```
 ## Response
@@ -410,6 +416,64 @@ const body = {
     "payload": null
 }
 ```
+# listSubscribeStatus
+- description: list subscribe status, both email notifications and news letters
+### Request url
+```typescript
+GET /api/user/subscrible
+```
+### Request Parameters
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+
+### Request Example
+```typescript
+GET /api/user/subscrible
+
+```
+## Response
+
+### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | ISubscribeData[] \| null| response data |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": "result of user's subscrible",
+    "payload": [
+        {
+            type: "EMAIL_NOTIFICATIONS",
+            subscribe: false
+        },
+        {
+            type: "NEWS_LETTERS",
+            subscribe: false
+        }
+    ],
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "09000000",
+    "message": "bad input parameter",
+    "payload": null
+}
+```
+
 # subscribeEmailNotifications
 - description: subscribe email notifications or unsubcrible
 ## Request
@@ -443,7 +507,7 @@ const body = {
 | success  | boolean   | request 成功或失敗 |
 | code     | string    | response code |
 | message  | string    | description of response data |
-| payload  | boolean \| null| response data |
+| payload  | ISubscribeData[] \| null| response data |
 
 ### Response Example
 - 成功的回傳
@@ -453,7 +517,16 @@ const body = {
     "success": true,
     "code":  "00000000",
     "message": 'result of updating email notifications subscribled status',
-    "payload": true,
+    "payload": [
+        {
+            type: "EMAIL_NOTIFICATIONS",
+            subscribe: true
+        },
+        {
+            type: "NEWS_LETTERS",
+            subscribe: false
+        }
+    ],
 }
 ```
 - 失敗的回傳
@@ -498,7 +571,7 @@ const body = {
 | success  | boolean   | request 成功或失敗 |
 | code     | string    | response code |
 | message  | string    | description of response data |
-| payload  | boolean \| null| response data |
+| payload  | ISubscribeData[] \| null| response data |
 
 ### Response Example
 - 成功的回傳
@@ -508,7 +581,65 @@ const body = {
     "success": true,
     "code":  "00000000",
     "message": "result of updating news letters subscribled status",
-    "payload": true,
+    "payload": [
+        {
+            type: "EMAIL_NOTIFICATIONS",
+            subscribe: true
+        },
+        {
+            type: "NEWS_LETTERS",
+            subscribe: true
+        }
+    ],
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "09000000",
+    "message": "bad input parameter",
+    "payload": null
+}
+```
+
+# listReadNotifications
+- description: list user read notifications
+## Request
+### Request url
+```typescript
+GET /api/user/notifications
+```
+### Request Parameters
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+
+### Request Example
+```typescript!
+GET /api/user/notifications
+```
+## Response
+
+### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | string[] \| null| response data, return list of notificationId that user has read  |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": "list of notificationId that user has read",
+    "payload": ["N20230316_001"],
 }
 ```
 - 失敗的回傳
