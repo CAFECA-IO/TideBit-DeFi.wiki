@@ -410,7 +410,7 @@ GET /api/faqs/FAQ20230317_001
 ```typescript
 POST /api/issues
 ```
-### Parameters
+### body
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
 
@@ -560,7 +560,7 @@ GET /api/jobs/TBEJob20230317_001
 ```typescript
 POST /api/jobs/[:id]
 ```
-### Parameters
+### body
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
 
