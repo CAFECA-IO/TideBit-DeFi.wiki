@@ -22,6 +22,7 @@
 - [listHistories](https://github.com/CAFECA-IO/TideBit-DeFi/wiki/API-v1.0.0-user#listHistories)
 - [addFavoriteTickers](https://github.com/CAFECA-IO/TideBit-DeFi/wiki/API-v1.0.0-user#addFavoriteTickers)
 - [removeFavoriteTickers](https://github.com/CAFECA-IO/TideBit-DeFi/wiki/API-v1.0.0-user#removeFavoriteTickers)
+- [listFavoriteTickers](https://github.com/CAFECA-IO/TideBit-DeFi/wiki/API-v1.0.0-user#listFavoriteTickers)
 - [listBalances](https://github.com/CAFECA-IO/TideBit-DeFi/wiki/API-v1.0.0-user#listBalances)
 - [sendEmailCode](https://github.com/CAFECA-IO/TideBit-DeFi/wiki/API-v1.0.0-user#sendEmailCode)
 - [connectEmail](https://github.com/CAFECA-IO/TideBit-DeFi/wiki/API-v1.0.0-user#connectEmail)
