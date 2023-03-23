@@ -709,3 +709,57 @@ const body = {
     "payload": null
 }
 ```
+# getPNL
+- description: get user PNL
+## Request
+### Request url
+```typescript
+GET /api/user/pnl
+```
+### Request
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+| begin  | number | timespan | no | TideBit-DeFi create time |
+| end  | number | timespan | no |now |
+
+### Request Example
+```typescript!
+GET /api/user/pnl
+
+```
+## Response
+
+### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | IPnl \| null| response data, return IPnl  |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": "list of notificationId that user has read",
+    "payload": {
+       type: ProfitState.PROFIT,
+       value: 100,
+    },
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "09000000",
+    "message": "bad input parameter",
+    "payload": null
+}
+```
