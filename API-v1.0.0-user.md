@@ -464,6 +464,120 @@ const body = {
     "payload": null
 }
 ```
+# connectTideBit
+- description: connet user's wallet with user's tideBitAccount in TideBit-DeFi system
+## Request
+### Request url
+```typescript
+POST /api/user/tidebit
+```
+### body
+| name      | type    | description  | required | default |
+| --------  | ------- | ------------ | -------- | ------- |
+| username     | string  | user email   | true     | -       |
+| passhash     | string  | hash | true     | -       |
+| salt      | string  | string | true     | -       |
+
+### Request Example
+```typescript
+POST /api/user/tidebit
+
+const body = {
+    username: "emily.liang@mermer.cc",
+    passhash: "0x"
+    passhash: "36521478",
+}
+```
+## Response
+
+### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | boolean \| null| response data, result of connect wallet with tidebit |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": "result of connect wallet with email",
+    "payload": true,
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "09000000",
+    "message": "bad input parameter",
+    "payload": null
+}
+```
+# updateUserIcon
+- description: update user's icon in TideBit-DeFi system
+## Request
+### Request url
+```typescript
+POST /api/user/icon
+```
+### body
+| name      | type    | description  | required | default |
+| --------  | ------- | ------------ | -------- | ------- |
+| icon     | string  | user icon   | true     | -       |
+| passhash     | string  | hash | true     | -       |
+| salt      | string  | string | true     | -       |
+
+### Request Example
+```typescript
+POST /api/user/icon
+
+const body = {
+    icon: "",
+    passhash: "0x"
+    passhash: "36521478",
+}
+```
+## Response
+
+### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | boolean \| null| response data, result of update user Icon |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": "result of connect wallet with email",
+    "payload": true,
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "09000000",
+    "message": "bad input parameter",
+    "payload": null
+}
+```
 # listSubscribeStatus
 - description: list subscribe status, both email notifications and news letters
 ### Request url
