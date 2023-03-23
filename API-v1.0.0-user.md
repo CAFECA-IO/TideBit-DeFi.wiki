@@ -240,6 +240,54 @@ const body = {
     "payload": null
 }
 ```
+# listFavoriteTickers
+ - descriptions: get user's favorite tickers
+## Request
+### Request url
+```typescript
+GET /api/user/tickers
+```
+### Request Parameters
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+
+
+### Request Example
+```typescript
+GET /api/user/tickers
+```
+## Response
+### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | string[]      | response data |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": "User favorite tickers",
+    "payload": ["ETH"]
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "09000000",
+    "message": "bad input parameter",
+    "payload": null
+}
+```
 
 # listBalances
  - descriptions: list user balances in TideBit-DeFi
