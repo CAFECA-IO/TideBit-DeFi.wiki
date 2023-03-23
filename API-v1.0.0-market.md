@@ -499,3 +499,52 @@ GET /api/market/tickerhistory?symbol=ETH&timespan=1m&limit=50
     "payload": null
 }
 ```
+# getGuaranteedStopFeePercentage
+- description: 
+## Request
+### Request url
+```typescript
+GET /api/market/stopfeepercentage
+```
+### Parameters
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+
+### Request Example
+
+```typescript
+GET /api/market/stopfeepercentage
+```
+## Response
+
+### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | number \| null| response data |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": "get quotation of ticker",
+    "payload": 0.0015,
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "09000000",
+    "message": "bad input parameterr",
+    "payload": null
+}
+```
