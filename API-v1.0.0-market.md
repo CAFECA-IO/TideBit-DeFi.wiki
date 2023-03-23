@@ -96,13 +96,13 @@ GET /api/market/tickers?limit=50&timespan=1m
 ## Request
 ### Request url
 ```typescript=
-GET /api/market/deposits-currency
+GET /api/market/deposit-currencies
 ```
 
 ### Request Example
 list Deposit Cryptocurrencies
 ```typescript=
-GET /api/market/deposits-currency
+GET /api/market/deposit-currencies
 ```
 ## Response
 
@@ -153,12 +153,12 @@ GET /api/market/deposits-currency
 ## Request
 ### Request url
 ```typescript=
-GET /api/market/withdraws-currency
+GET /api/market/withdraw-currencies
 ```
 ### Request Example
 list Withdraw Cryptocurrencies
 ```typescript=
-GET /api/market/withdraws-currency
+GET /api/market/withdraw-currencies
 ```
 ## Response
 
