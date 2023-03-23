@@ -512,7 +512,7 @@ GET /api/trades/deposits
     "payload": null
 }
 ```
-# createDepositTrades
+# createDepositTrade
 - description: create deposit trade
 
 ## Request
@@ -630,7 +630,7 @@ GET /api/trades/withdraws
     "payload": null
 }
 ```
-# createWithdrawTrades
+# createWithdrawTrade
 - description: create withdraw trade
 ## Request
 ### Request url
