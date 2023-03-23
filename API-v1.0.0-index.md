@@ -18,6 +18,7 @@
 - [getCandlestickData](https://github.com/CAFECA-IO/TideBit-DeFi/wiki/API-v1.0.0-market#getCandlestickData)
 - [getCFDQuotation](https://github.com/CAFECA-IO/TideBit-DeFi/wiki/API-v1.0.0-market#getCFDQuotation) 
 - [getTickerHistory](https://github.com/CAFECA-IO/TideBit-DeFi/wiki/API-v1.0.0-market#getTickerHistory) 
+- [getGuaranteedStopFeePercentage](https://github.com/CAFECA-IO/TideBit-DeFi/wiki/API-v1.0.0-market#getGuaranteedStopFeePercentage) 
 ## UserContext
 - [listHistories](https://github.com/CAFECA-IO/TideBit-DeFi/wiki/API-v1.0.0-user#listHistories)
 - [addFavoriteTickers](https://github.com/CAFECA-IO/TideBit-DeFi/wiki/API-v1.0.0-user#addFavoriteTickers)
@@ -26,6 +27,8 @@
 - [listBalances](https://github.com/CAFECA-IO/TideBit-DeFi/wiki/API-v1.0.0-user#listBalances)
 - [sendEmailCode](https://github.com/CAFECA-IO/TideBit-DeFi/wiki/API-v1.0.0-user#sendEmailCode)
 - [connectEmail](https://github.com/CAFECA-IO/TideBit-DeFi/wiki/API-v1.0.0-user#connectEmail)
+- [connectTideBit](https://github.com/CAFECA-IO/TideBit-DeFi/wiki/API-v1.0.0-user#connectTideBit)
+- [updateUserIcon](https://github.com/CAFECA-IO/TideBit-DeFi/wiki/API-v1.0.0-user#updateUserIcon)
 - [listSubscribeStatus](https://github.com/CAFECA-IO/TideBit-DeFi/wiki/API-v1.0.0-user#listSubscribeStatus)
 - [subscribeEmailNotifications](https://github.com/CAFECA-IO/TideBit-DeFi/wiki/API-v1.0.0-user#subscribeEmailNotifications)
 - [subscribeNewsletters](https://github.com/CAFECA-IO/TideBit-DeFi/wiki/API-v1.0.0-user#subscribeNewsletters)
