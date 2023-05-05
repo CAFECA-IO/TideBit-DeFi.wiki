@@ -1,8 +1,3 @@
-# Auth endpoint:
-```env=
-PUSHER_API_KEY={{ask project manager}}
-PUSHER_ENDPOINT=https://api.tidebit-defi.com/pusher/auth
-```
 # Pusher Initialize
 ```typescrtip=
     const pusher = new Pusher(process.env.PUSHER_API_KEY, {
@@ -16,6 +11,11 @@ PUSHER_ENDPOINT=https://api.tidebit-defi.com/pusher/auth
       },
     });
 ```
+## Auth endpoint:
+```env=
+PUSHER_ENDPOINT=https://api.tidebit-defi.com/pusher/auth
+```
+
 # Channels
 ```typescript=
 export type IPusherChannel = 'global-channel' | 'private-channel';
@@ -181,3 +181,5 @@ const channel = pusher.subscribe(channelName);
        // ...
    });
 ```
+# Ref:
+[Pusher KM](https://github.com/CAFECA-IO/KnowledgeManagement/blob/master/TideBit-DeFi/pusher.md)
