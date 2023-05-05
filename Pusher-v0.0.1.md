@@ -38,6 +38,7 @@ const channel = pusher.subscribe(channelName);
 ### Channel Events
 * Events.TICKERS
 * data 的資料格式: ITickerData
+
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
 | currency  | string  | curreny symbol | true | - |
@@ -56,24 +57,28 @@ const channel = pusher.subscribe(channelName);
 ```
 * Events.CANDLE_ON_UPDATE
 * data 的資料格式: ICandlestick
+
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
 | instId  | string  | same as ticker | true | - |
 | candlesticks | ICandlestickData[]  | 數據 | true | - |
 
 * ICandlestickData
+
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
 | x  | Date  | 價格時間 | true | - |
 | y  | ICandle  | 價格 | true | - |
 
 * ICandlestickData
+
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
 | x  | Date  | 價格時間 | true | - |
 | y  | ICandle  | 價格 | true | - |
 
 * ICandle
+
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
 | open  | number | null  | open price | true | - |
@@ -95,6 +100,7 @@ const channel = pusher.subscribe(channelName);
 ### Channel Events
 * Events.BALANCE
 * data 的資料格式: IBalance
+
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
 | currency  | string  | curreny symbol | true | - |
@@ -147,6 +153,7 @@ const channel = pusher.subscribe(channelName);
 ```
 * Events.BOLT_TRANSACTION
 * data 的資料格式: IAcceptedOrder
+
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
 | id        | string  | unique key of trasantion | true | - |
@@ -161,6 +168,7 @@ const channel = pusher.subscribe(channelName);
 | locutusSignature | number  | 審核交易的結點對交易收據的簽名 | true | - |
 
 * IReceipt
+
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
 | sequence | number  | sequence on BOLT | true | - |
