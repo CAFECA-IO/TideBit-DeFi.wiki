@@ -139,7 +139,7 @@ const channel = pusher.subscribe(channelName);
 | liquidationTime    | number  | 強制關倉時間 | true | -  |
 | takeProfit    | number  | 獲利關倉價格 | false | -  |
 | stopLoss    | number  | 停損關倉價格 | false | -  |
-| guaranteedStopFee    | number  | 保證提損手續費 | true | -  |
+| guaranteedStopFee    | number  | 保證停損手續費 | true | -  |
 | closePrice    | number  | 關倉價格 | false | -  |
 | closeTimestamp    | number  | 關倉時間 | false | -  |
 | closedType    | number  | 關倉類型  | false | -  |
