@@ -703,7 +703,7 @@ const body = {
 }
 ```
 # Enable Share CFD
-- description: update cfd trade
+- description: enable Share CFD
 ## Request
 ### Request url
 ```typescript
