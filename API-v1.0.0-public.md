@@ -34,23 +34,20 @@ GET /public/shared/cfd/0x7b00fb9554119
     "code":  "00000000",
     "message": "result of shared CFD trade",
     "payload":{
-        "orderType": "CFD",
+                "orderType": "CFD",
         "id": "0x7b00fb9554119",
         "txhash": "0xe7a77f1a7baab",
         "orderStatus": "PROCESSING",
-        "state": "OPENING",
+        "state": "CLOSED",
         "ticker": "ETH-USDT",
+        "userAddress": "0xfc657dAf7D901982a75ee4eCD4bDCF93bd767CA4",
         "targetAsset": "ETH",
-        "targetAssetName": "Ethereum"
         "unitAsset": "USDT",
-        "userName": "0xfc657dAf7D901982a75ee4eCD4bDCF93bd767CA4",
-        "userReferCode": "63shq1",
         "margin": {
             "amount": 1,
             "asset": "USDT"
         },
         "openPrice": 1995,
-        "closePrice": 1995,
         "amount": 0.00075,
         "fee": 0,
         "typeOfPosition": "SELL",
@@ -58,10 +55,20 @@ GET /public/shared/cfd/0x7b00fb9554119
         "guaranteedStop": false,
         "liquidationPrice": 1706.0036283,
         "liquidationTime": 1682586722,
-        "share": true,
-        "updatedTimestamp": 1684225444,
+        "share": false,
+        "updatedTimestamp": 1684229674,
         "createTimestamp": 1684225444,
-        "closeTimestamp": 1684225444,
+        "closePrice": 1885.8700549999999,
+        "closedType": "TAKE_PROFIT",
+        "closeTimestamp": 1684229674,
+        "forcedClose": false,
+        "pnl": {
+            "type": "PROFIT",
+            "value": 0.08184745875000021
+        },
+        "targetAssetName": "Ethereum",
+        "userName": "0xfc657dAf7D901982a75ee4eCD4bDCF93bd767CA4",
+        "userReferCode": "TODO: userReferCode"
     }
 }
 ```
