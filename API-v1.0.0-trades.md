@@ -702,3 +702,80 @@ const body = {
     "payload": null
 }
 ```
+# Enable Share CFD
+- description: update cfd trade
+## Request
+### Request url
+```typescript
+PUT /trade/cfds/share/:id
+```
+### body
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+| share     | boolean | 是否要開啟 share 功能，只有狀態為 close 的 CFD 可以被開啟 share 功能  | true | - |
+
+
+### Request Example
+```typescript=
+PUT /trade/cfds/share/0x7b00fb9554119
+const body = {
+    share: true,
+    }
+```
+## Response
+### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | CFDOrder \| null| response data |
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": "result of enable shared CFD trade",
+    "payload":{
+        "orderType": "CFD",
+        "id": "0x7b00fb9554119",
+        "txhash": "0xe7a77f1a7baab",
+        "orderStatus": "PROCESSING",
+        "state": "OPENING",
+        "ticker": "ETH-USDT",
+        "targetAsset": "ETH",
+        "unitAsset": "USDT",
+        "margin": {
+            "amount": 1,
+            "asset": "USDT"
+        },
+        "openPrice": 1995,
+        "closePrice": 1995,
+        "amount": 0.00075,
+        "fee": 0,
+        "typeOfPosition": "SELL",
+        "leverage": 5,
+        "guaranteedStop": false,
+        "liquidationPrice": 1706.0036283,
+        "liquidationTime": 1682586722,
+        "share": true,
+        "updatedTimestamp": 1684225444,
+        "createTimestamp": 1684225444,
+        "closeTimestamp": 1684225444,
+    }
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "09000000",
+    "message": "bad input parameter",
+    "payload": null
+}
+```
