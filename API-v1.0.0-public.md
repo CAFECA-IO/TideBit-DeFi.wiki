@@ -44,7 +44,7 @@ GET /public/shared/cfd/0x7b00fb9554119
         "targetAssetName": "Ethereum"
         "unitAsset": "USDT",
         "userName": "0xfc657dAf7D901982a75ee4eCD4bDCF93bd767CA4",
-        "userReferCode"; '63shq1'
+        "userReferCode": "63shq1",
         "margin": {
             "amount": 1,
             "asset": "USDT"
