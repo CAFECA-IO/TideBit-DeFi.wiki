@@ -209,19 +209,19 @@ GET /api/market/withdraw-currencies
 ## Request
 ### Request url
 ```typescript
-GET /api/market/candlesticks?symbol=ETH
+GET /api/candlesticks/:instId
 ```
 ### Parameters
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
 | symbol    | string  | ticker id   | true     | ETH |
-| timespan  | string  | current support timespan: 1m/3m/5m/15m/30m/1H/4H/12H/1D | false | 1m |
-| limit     | integer | maximum length of candlestick data. maximum: 50, minimum: 0. | false | 50 |
+| timespan  | string  | current support timespan: 5m/15m/30m/1H/4H/12H/1D | true | null |
+| limit     | integer | maximum length of candlestick data. maximum: 300, minimum: 0 | false | 300 |
 
 ### Request Example
 get Candlestick Data
 ```typescript
-GET /api/market/candlesticks?symbol=ETH&timespan=1m&limit=50
+GET /api/candlesticks/ETH-USDT&timespan=1d
 ```
 ## Response
 
@@ -233,109 +233,42 @@ GET /api/market/candlesticks?symbol=ETH&timespan=1m&limit=50
 | success  | boolean   | request 成功或失敗 |
 | code     | string    | response code |
 | message  | string    | description of response data |
-| payload  | (ICandlestickData)[] \| null| response data |
+| payload  | (ICandlestick \| null| response data |
 
 ### Response Example
 - 成功的回傳
 ```json
 {
-    "powerby": "TideBit-DeFi api 1.0.0",
+    "code": "00000000",
     "success": true,
-    "code":  "00000000",
-    "message": "list Candlestick Data",
-    "payload": [
-        {
-            "x": "Tue Mar 14 2023 16:45:17 GMT+0800 (China Standard Time)",
-            "y": [
-                1620.74,
-                1620.67,
-                1544.09,
-                1589.73
-            ]
-        },
-        {
-            "x": "Tue Mar 14 2023 16:46:17 GMT+0800 (China Standard Time)",
-            "y": [
-                1620.74,
-                1620.67,
-                1544.09,
-                1589.73
-            ]
-        },
-        {
-            "x": "Tue Mar 14 2023 16:47:17 GMT+0800 (China Standard Time)",
-            "y": [
-                1620.74,
-                1620.67,
-                1544.09,
-                1589.73
-            ]
-        },
-        {
-            "x": "Tue Mar 14 2023 16:48:17 GMT+0800 (China Standard Time)",
-            "y": [
-                1620.74,
-                1620.67,
-                1544.09,
-                1589.73
-            ]
-        },
-        {
-            "x": "Tue Mar 14 2023 16:49:17 GMT+0800 (China Standard Time)",
-            "y": [
-                1620.74,
-                1620.67,
-                1544.09,
-                1589.73
-            ]
-        },
-        {
-            "x": "Tue Mar 14 2023 16:50:17 GMT+0800 (China Standard Time)",
-            "y": [
-                1620.74,
-                1620.67,
-                1544.09,
-                1589.73
-            ]
-        },
-        {
-            "x": "Tue Mar 14 2023 16:51:17 GMT+0800 (China Standard Time)",
-            "y": [
-                1620.74,
-                1620.67,
-                1544.09,
-                1589.73
-            ]
-        },
-        {
-            "x": "Tue Mar 14 2023 16:52:17 GMT+0800 (China Standard Time)",
-            "y": [
-                1620.74,
-                1620.67,
-                1544.09,
-                1589.73
-            ]
-        },
-        {
-            "x": "Tue Mar 14 2023 16:53:17 GMT+0800 (China Standard Time)",
-            "y": [
-                1620.74,
-                1620.67,
-                1544.09,
-                1589.73
-            ]
-        },
-        {
-            "x": "Tue Mar 14 2023 16:54:17 GMT+0800 (China Standard Time)",
-            "y": [
-                1620.74,
-                1620.67,
-                1544.09,
-                1589.73
-            ]
-        },
-        
-    ]
+    "data": {
+        "instId": "ETH-USDT",
+        "candlesticks": [
+            {
+                "x": "2023-04-06T10:00:00.000Z",
+                "y": {
+                    "open": 1875.26,
+                    "high": 1882.69,
+                    "low": 1840.38,
+                    "close": 1855.18,
+                    "volume": 90272.77567399992,
+                    "value": 168316584.68131325
+                }
+            },
+            ...
+            {
+                "x": "2023-07-06T10:05:00.000Z",
+                "y": {
+                    "open": 1941.22,
+                    "high": 1944.8,
+                    "low": 1825.2,
+                    "close": 1858.79,
+                    "volume": 114528.65478099999,
+                    "value": 214828559.64721274
+                }
+            }
+        ]
+    }
 }
 ```
 - 失敗的回傳
