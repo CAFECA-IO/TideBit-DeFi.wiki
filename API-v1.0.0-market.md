@@ -204,7 +204,7 @@ GET /api/market/withdraw-currencies
 }
 ```
 
-# getCandlestickData
+# listCandlesticks
  - description: Retrieve the candlestick chart data of a ticker. Charts are returned in groups based on the requested bar.
 ## Request
 ### Request url
@@ -214,7 +214,7 @@ GET /api/candlesticks/:instId
 ### Parameters
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
-| symbol    | string  | ticker id   | true     | ETH |
+| symbol    | string  | ticker id || instId  | true     | null |
 | timespan  | string  | current support timespan: 5m/15m/30m/1H/4H/12H/1D | true | null |
 | limit     | integer | maximum length of candlestick data. maximum: 300, minimum: 0 | false | 300 |
 
@@ -245,17 +245,28 @@ GET /api/candlesticks/ETH-USDT&timespan=1d
         "instId": "ETH-USDT",
         "candlesticks": [
             {
-                "x": "2023-04-06T10:00:00.000Z",
+                "x": "2023-04-07T10:05:00.000Z",
                 "y": {
-                    "open": 1875.26,
-                    "high": 1882.69,
-                    "low": 1840.38,
-                    "close": 1855.18,
-                    "volume": 90272.77567399992,
-                    "value": 168316584.68131325
+                    "open": 1855.35,
+                    "high": 1880.18,
+                    "low": 0,
+                    "close": 1870.44,
+                    "volume": 56074.10007700016,
+                    "value": 104575982.48994844
                 }
             },
-            ...
+            {
+                "x": "2023-04-08T10:05:00.000Z",
+                "y": {
+                    "open": 0,
+                    "high": 1871.54,
+                    "low": 0,
+                    "close": 1836.51,
+                    "volume": 64863.01099600003,
+                    "value": 119659869.81917264
+                }
+            },
+            ...,
             {
                 "x": "2023-07-06T10:05:00.000Z",
                 "y": {
