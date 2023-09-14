@@ -82,3 +82,74 @@ GET /public/shared/cfd/0x7b00fb9554119
     "payload": null
 }
 ```
+# getWebsiteReserve
+- description: get reservation and user holdings of website
+## Request
+### Request url
+```typescript
+GET /public/reserve
+```
+### params
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+|       |  |    |   |  |
+
+
+### Request Example
+```typescript=
+GET /public/reserve
+```
+## Response
+### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | TideBit-DeFi api 1.0.0 |
+| success  | boolean   | request 成功或失敗 |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | IWebsiteReserve \| null| response data |
+
+#### IWebsiteReserve
+```typescript
+interface IWebsiteReserve {
+  [currency: string]: {
+    usersHolding: string;
+    tidebitReserve: string;
+  };
+}
+```
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": "result of shared CFD trade",
+    "payload":{
+        USDT: {
+            usersHolding: `0`,
+            tidebitReserve: `0`,
+        },
+        BTC: {
+            usersHolding: `0`,
+            tidebitReserve: `0`,
+        },
+        ETH: {
+            usersHolding: `0`,
+            tidebitReserve: `0`,
+        },
+    }
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "09000000",
+    "message": "bad input parameter",
+    "payload": null
+}
+```
