@@ -138,13 +138,13 @@ interface IWebsiteReserve {
         "TideBit_wallet_assets": "0",
       },
       "BTC": {
-        "currency": 'BTC',
+        "currency": "BTC",
         "reserveRatio": 0,
         "TideBit_user_asset_holdings": "0",
         "TideBit_wallet_assets": "0",
       },
       "ETH": {
-        "currency": 'ETH',
+        "currency": "ETH",
         "reserveRatio": 0,
         "TideBit_user_asset_holdings": "0",
         "TideBit_wallet_assets": "0",
