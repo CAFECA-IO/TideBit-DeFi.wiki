@@ -108,7 +108,7 @@ GET /public/reserve
 | success  | boolean   | request 成功或失敗 |
 | code     | string    | response code |
 | message  | string    | description of response data |
-| payload  | IWebsiteReserve \| null| response data |
+| payload  | IWebsiteReserve | response data |
 
 #### IWebsiteReserve
 ```typescript
