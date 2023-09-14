@@ -114,10 +114,13 @@ GET /public/reserve
 ```typescript
 interface IWebsiteReserve {
   [currency: string]: {
-    usersHolding: string;
-    tidebitReserve: string;
+    currency: string,
+    reserveRatio: number,
+    TideBit_user_asset_holdings: string;
+    TideBit_wallet_assets: string;
   };
 }
+
 ```
 ### Response Example
 - 成功的回傳
@@ -128,18 +131,24 @@ interface IWebsiteReserve {
     "code":  "00000000",
     "message": "result of shared CFD trade",
     "payload": {
-        "USDT": {
-            "usersHolding": "0",
-            "tidebitReserve": "0",
-        },
-        "BTC": {
-            "usersHolding": "0",
-            "tidebitReserve": "0",
-        },
-        "ETH": {
-            "usersHolding": "0",
-            "tidebitReserve": "0",
-        },
+      "USDT": {
+        "currency": "USDT",
+        "reserveRatio": 0,
+        "TideBit_user_asset_holdings": "0",
+        "TideBit_wallet_assets": "0",
+      },
+      "BTC": {
+        "currency": 'BTC',
+        "reserveRatio": 0,
+        "TideBit_user_asset_holdings": "0",
+        "TideBit_wallet_assets": "0",
+      },
+      "ETH": {
+        "currency": 'ETH',
+        "reserveRatio": 0,
+        "TideBit_user_asset_holdings": "0",
+        "TideBit_wallet_assets": "0",
+      },
     }
 }
 ```
