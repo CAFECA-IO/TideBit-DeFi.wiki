@@ -116,8 +116,8 @@ interface IWebsiteReserve {
   [currency: string]: {
     currency: string,
     reserveRatio: number,
-    TideBit_user_asset_holdings: string;
-    TideBit_wallet_assets: string;
+    usersHolding: string;
+    tidebitReserve: string;
   };
 }
 
@@ -134,20 +134,20 @@ interface IWebsiteReserve {
       "USDT": {
         "currency": "USDT",
         "reserveRatio": 0,
-        "TideBit_user_asset_holdings": "0",
-        "TideBit_wallet_assets": "0",
+        "usersHolding": "0",
+        "tidebitReserve": "0",
       },
       "BTC": {
         "currency": "BTC",
         "reserveRatio": 0,
-        "TideBit_user_asset_holdings": "0",
-        "TideBit_wallet_assets": "0",
+        "usersHolding": "0",
+        "tidebitReserve": "0",
       },
       "ETH": {
         "currency": "ETH",
         "reserveRatio": 0,
-        "TideBit_user_asset_holdings": "0",
-        "TideBit_wallet_assets": "0",
+        "usersHolding": "0",
+        "tidebitReserve": "0",
       },
     }
 }
