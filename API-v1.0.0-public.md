@@ -121,24 +121,24 @@ interface IWebsiteReserve {
 ```
 ### Response Example
 - 成功的回傳
-```js
+```json
 {
     "powerby": "TideBit-DeFi api 1.0.0",
     "success": true,
     "code":  "00000000",
     "message": "result of shared CFD trade",
     "payload": {
-        USDT: {
-            usersHolding: "0",
-            tidebitReserve: "0",
+        "USDT": {
+            "usersHolding": "0",
+            "tidebitReserve": "0",
         },
-        BTC: {
-            usersHolding: "0",
-            tidebitReserve: "0",
+        "BTC": {
+            "usersHolding": "0",
+            "tidebitReserve": "0",
         },
-        ETH: {
-            usersHolding: "0",
-            tidebitReserve: "0",
+        "ETH": {
+            "usersHolding": "0",
+            "tidebitReserve": "0",
         },
     }
 }
