@@ -3,7 +3,7 @@
 ## Request
 ### Request url
 ```typescript
-GET /public/shared/cfd/:id
+GET /api/v1/public/shared/cfd/:id
 ```
 ### params
 | name      | type    | description | required | default |
@@ -13,7 +13,7 @@ GET /public/shared/cfd/:id
 
 ### Request Example
 ```typescript=
-GET /public/shared/cfd/0x7b00fb9554119
+GET /api/v1/public/shared/cfd/0x7b00fb9554119
 ```
 ## Response
 ### Response Parameters
@@ -87,7 +87,7 @@ GET /public/shared/cfd/0x7b00fb9554119
 ## Request
 ### Request url
 ```typescript
-GET /public/reserve
+GET /api/v1/public/reserve
 ```
 ### params
 | name      | type    | description | required | default |
@@ -97,7 +97,7 @@ GET /public/reserve
 
 ### Request Example
 ```typescript=
-GET /public/reserve
+GET /api/v1/public/reserve
 ```
 ## Response
 ### Response Parameters
