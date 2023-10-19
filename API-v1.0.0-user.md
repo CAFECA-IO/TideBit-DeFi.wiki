@@ -3,8 +3,13 @@
 ## Request
 ### Request url
 ```typescript
-GET /api/user/histories
+GET /api/v1/bolt-transactions/history
 ```
+### Headers
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+| Dewt      | string  | Decentralized Web Token（DeWT) 是我們專為 TideBit-DeFi 設計的去中心化認證機制，為用戶登入時簽名的內容加上用戶簽名的結果進行 rlp 編碼  | true    | --      |
+
 ### Parameters
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
@@ -14,7 +19,9 @@ GET /api/user/histories
 ### Request Example
 list User Histories
 ```typescript
-GET /api/user/histories?limit=100
+GET /api/v1/bolt-transactions/history
+Headers:
+    DeWT: <DeWT>
 ```
 ## Response
 ### Response Parameters
@@ -138,6 +145,11 @@ GET /api/user/histories?limit=100
 ```typescript
 PUT /api/user/tickers
 ```
+### Headers
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+| Dewt      | string  | Decentralized Web Token（DeWT) 是我們專為 TideBit-DeFi 設計的去中心化認證機制，為用戶登入時簽名的內容加上用戶簽名的結果進行 rlp 編碼  | true    | --      |
+
 ### body
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
@@ -152,6 +164,9 @@ const body = {
     ticker: 'ETH',
     starred: true
 }
+
+Headers:
+    DeWT: <DeWT>
 ```
 ## Response
 ### Response Parameters
@@ -193,6 +208,10 @@ const body = {
 ```typescript
 PUT /api/user/tickers
 ```
+### Headers
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+| Dewt      | string  | Decentralized Web Token（DeWT) 是我們專為 TideBit-DeFi 設計的去中心化認證機制，為用戶登入時簽名的內容加上用戶簽名的結果進行 rlp 編碼  | true    | --      |
 ### body
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
@@ -207,6 +226,9 @@ const body = {
     ticker: 'ETH',
     starred: false
 }
+
+Headers:
+    DeWT: <DeWT>
 ```
 ## Response
 ### Response Parameters
@@ -247,14 +269,21 @@ const body = {
 ```typescript
 GET /api/user/tickers
 ```
+### Headers
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+| Dewt      | string  | Decentralized Web Token（DeWT) 是我們專為 TideBit-DeFi 設計的去中心化認證機制，為用戶登入時簽名的內容加上用戶簽名的結果進行 rlp 編碼  | true    | --      |
+
 ### Request Parameters
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
 
-
 ### Request Example
 ```typescript
 GET /api/user/tickers
+
+Headers:
+    DeWT: <DeWT>
 ```
 ## Response
 ### Response Parameters
@@ -294,15 +323,22 @@ GET /api/user/tickers
 ## Request
 ### Request url
 ```typescript
-GET /api/user/balances
+GET /api/v1/balances
 ```
+### Headers
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+| Dewt      | string  | Decentralized Web Token（DeWT) 是我們專為 TideBit-DeFi 設計的去中心化認證機制，為用戶登入時簽名的內容加上用戶簽名的結果進行 rlp 編碼  | true    | --      |
+
 ### Parameters
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
 
 ### Request Example
 ```typescript
-GET /api/user/balances
+GET /api/v1/balances
+Headers:
+    DeWT: <DeWT>
 ```
 ## Response
 ### Response Parameters
@@ -358,7 +394,7 @@ GET /api/user/balances
 ## Request
 ### Request url
 ```typescript
-POST /api/user/code
+POST /api/v1/user/code
 ```
 ### body
 | name      | type    | description | required | default |
@@ -368,7 +404,7 @@ POST /api/user/code
 
 ### Request Example
 ```typescript
-POST /api/user/code
+POST /api/v1/user/code
 
 const body = {
     email: "emily.liang@mermer.cc",
@@ -414,7 +450,7 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-POST /api/user/email
+POST /api/v1/user/email
 ```
 ### body
 | name      | type    | description  | required | default |
@@ -424,7 +460,7 @@ POST /api/user/email
 
 ### Request Example
 ```typescript
-POST /api/user/email
+POST /api/v1/user/email
 
 const body = {
     email: "emily.liang@mermer.cc",
@@ -469,7 +505,7 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-POST /api/user/tidebit
+POST /api/v1/user/tidebit
 ```
 ### body
 | name      | type    | description  | required | default |
@@ -480,7 +516,7 @@ POST /api/user/tidebit
 
 ### Request Example
 ```typescript
-POST /api/user/tidebit
+POST /api/v1/user/tidebit
 
 const body = {
     username: "emily.liang@mermer.cc",
@@ -526,7 +562,7 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-POST /api/user/icon
+POST /api/v1/user/icon
 ```
 ### body
 | name      | type    | description  | required | default |
@@ -537,7 +573,7 @@ POST /api/user/icon
 
 ### Request Example
 ```typescript
-POST /api/user/icon
+POST /api/v1/user/icon
 
 const body = {
     icon: "",
@@ -582,7 +618,7 @@ const body = {
 - description: list subscribe status, both email notifications and news letters
 ### Request url
 ```typescript
-GET /api/user/subscrible
+GET /api/v1/user/subscrible
 ```
 ### Request Parameters
 | name      | type    | description | required | default |
@@ -590,7 +626,7 @@ GET /api/user/subscrible
 
 ### Request Example
 ```typescript
-GET /api/user/subscrible
+GET /api/v1/user/subscrible
 
 ```
 ## Response
@@ -641,7 +677,7 @@ GET /api/user/subscrible
 ## Request
 ### Request url
 ```typescript
-PUT /api/user/subscrible
+PUT /api/v1/user/subscrible
 ```
 ### body
 | name      | type    | description | required | default |
@@ -705,7 +741,7 @@ const body = {
 - description: subscribe news letters or unsubcrible
 ### Request url
 ```typescript
-PUT /api/user/subscrible
+PUT /api/v1/user/subscrible
 ```
 ### body
 | name      | type    | description | required | default |
@@ -716,7 +752,7 @@ PUT /api/user/subscrible
 
 ### Request Example
 ```typescript
-PUT /api/user/subscrible
+PUT /api/v1/user/subscrible
 
 const body = {
     type: "NEWS_LETTERS",
@@ -771,7 +807,7 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-GET /api/user/notifications
+GET /api/v1/user/notifications
 ```
 ### Request Parameters
 | name      | type    | description | required | default |
@@ -779,7 +815,7 @@ GET /api/user/notifications
 
 ### Request Example
 ```typescript!
-GET /api/user/notifications
+GET /api/v1/user/notifications
 ```
 ## Response
 
@@ -820,7 +856,7 @@ GET /api/user/notifications
 ## Request
 ### Request url
 ```typescript
-POST /api/user/notifications
+POST /api/v1/user/notifications
 ```
 ### body
 | name      | type    | description | required | default |
@@ -876,7 +912,7 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-GET /api/user/pnl
+GET /api/v1/user/pnl
 ```
 ### Request
 | name      | type    | description | required | default |
@@ -886,7 +922,7 @@ GET /api/user/pnl
 
 ### Request Example
 ```typescript!
-GET /api/user/pnl
+GET /api/v1/user/pnl
 
 ```
 ## Response
