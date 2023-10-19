@@ -1,10 +1,15 @@
-# listCFDTrades
-- description: list user cfd trade, will return a list of acceptedCFDOrder
+# listCFDs
+- description: list user's cfds, will return a list of acceptedCFDOrder
 ## Request
 ### Request url
 ```typescript
-GET /api/trades/cfds
+GET /api/v1/cfds
 ```
+### Headers
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+| Dewt      | string  | Decentralized Web Token（DeWT) 是我們專為 TideBit-DeFi 設計的去中心化認證機制，為用戶登入時簽名的內容加上用戶簽名的結果進行 rlp 編碼  | true    | --      |
+
 ### Parameters
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
@@ -16,7 +21,9 @@ GET /api/trades/cfds
 
 ### Request Example
 ```typescript
-GET /api/trades/cfds?limit=100
+GET /api/v1/cfds?limit=100
+Headers:
+    DeWT: <DeWT>
 ```
 ## Response
 ### Response Parameters
@@ -86,8 +93,13 @@ GET /api/trades/cfds?limit=100
 ## Request
 ### Request url
 ```typescript
-GET /api/trades/cfds/[:id]
+GET /api/v1/cfds/[:id]
 ```
+### Headers
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+| Dewt      | string  | Decentralized Web Token（DeWT) 是我們專為 TideBit-DeFi 設計的去中心化認證機制，為用戶登入時簽名的內容加上用戶簽名的結果進行 rlp 編碼  | true    | --      |
+
 ### Parameters
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
@@ -95,7 +107,9 @@ GET /api/trades/cfds/[:id]
 
 ### Request Example
 ```typescript
-GET /api/trades/cfds/TBAcceptedCFD20230317ETH
+GET /api/v1/cfds/TBAcceptedCFD20230317ETH
+Headers:
+    DeWT: <DeWT>
 ```
 ## Response
 ### Response Parameters
@@ -163,8 +177,12 @@ GET /api/trades/cfds/TBAcceptedCFD20230317ETH
 ## Request
 ### Request url
 ```typescript
-POST /api/trades/cfds
+POST /api/v1/users/cfds
 ```
+### Headers
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+| Dewt      | string  | Decentralized Web Token（DeWT) 是我們專為 TideBit-DeFi 設計的去中心化認證機制，為用戶登入時簽名的內容加上用戶簽名的結果進行 rlp 編碼  | true    | --      |
 ### body
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
@@ -174,7 +192,7 @@ POST /api/trades/cfds
 
 ### Request Example
 ```typescript=
-POST /api/trades/cfds
+POST /api/v1/users/cfds
 
 const body = {
     type: "CREATE",
@@ -207,6 +225,10 @@ const body = {
     },
     signature: "0x75cc63d3fbd0fbf8e6dbfa88885b7126a96fc2e983edb7b14eafbe9cc13b89e456ed84696b5d350ae40b35e8b51c8a262d6459082eb67a461c660b2435da82da1b"
 }
+
+Headers:
+    DeWT: <DeWT>
+
 ```
 ## Response
 ### Response Parameters
@@ -273,8 +295,13 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-PUT /api/trades/cfds/[:id]
+PUT /api/v1/cfds/[:id]
 ```
+### Headers
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+| Dewt      | string  | Decentralized Web Token（DeWT) 是我們專為 TideBit-DeFi 設計的去中心化認證機制，為用戶登入時簽名的內容加上用戶簽名的結果進行 rlp 編碼  | true    | --      |
+
 ### body
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
@@ -284,7 +311,7 @@ PUT /api/trades/cfds/[:id]
 
 ### Request Example
 ```typescript=
-PUT /api/trades/cfds/TBAcceptedCFD20230317ETH
+PUT /api/v1/trades/cfds/TBAcceptedCFD20230317ETH
 
 const body = {
     type: "UPDATE",
@@ -297,10 +324,12 @@ const body = {
     },
     signature: "0x75cc63d3fbd0fbf8e6dbfa88885b7126a96fc2e983edb7b14eafbe9cc13b89e456ed84696b5d350ae40b35e8b51c8a262d6459082eb67a461c660b2435da82da1b"
 }
+
+Headers:
+    DeWT: <DeWT>
 ```
 ## Response
 ### Response Parameters
-
 | name     | type      | description |
 | -------- | --------- | ----------- |
 | powerby  | string    | TideBit-DeFi api 1.0.0 |
@@ -308,6 +337,7 @@ const body = {
 | code     | string    | response code |
 | message  | string    | description of response data |
 | payload  | IAcceptedCFDOrder \| null| response data |
+
 ### Response Example
 - 成功的回傳
 ```json
@@ -363,8 +393,13 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-PUT /api/trades/cfds/[:id]
+PUT /api/v1/users/cfds/[:id]
 ```
+### Headers
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+| Dewt      | string  | Decentralized Web Token（DeWT) 是我們專為 TideBit-DeFi 設計的去中心化認證機制，為用戶登入時簽名的內容加上用戶簽名的結果進行 rlp 編碼  | true    | --      |
+
 ### body
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
@@ -374,7 +409,7 @@ PUT /api/trades/cfds/[:id]
 
 ### Request Example
 ```typescript=
-PUT /api/trades/cfds/TBAcceptedCFD20230317ETH
+PUT /api/v1/users/cfds/TBAcceptedCFD20230317ETH
 
 const body = {
     type: "CLOSE",
@@ -393,7 +428,11 @@ const body = {
     },
     signature: "0x75cc63d3fbd0fbf8e6dbfa88885b7126a96fc2e983edb7b14eafbe9cc13b89e456ed84696b5d350ae40b35e8b51c8a262d6459082eb67a461c660b2435da82da1b"
 }
+
+Headers:
+    DeWT: <DeWT>
 ```
+
 ## Response
 ### Response Parameters
 
@@ -404,6 +443,7 @@ const body = {
 | code     | string    | response code |
 | message  | string    | description of response data |
 | payload  | IAcceptedCFDOrder[] \| null| response data |
+
 ### Response Example
 - 成功的回傳
 ```json
@@ -459,15 +499,22 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-GET /api/trades/deposits
+GET /api/v1/users/deposits
 ```
+### Headers
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+| Dewt      | string  | Decentralized Web Token（DeWT) 是我們專為 TideBit-DeFi 設計的去中心化認證機制，為用戶登入時簽名的內容加上用戶簽名的結果進行 rlp 編碼  | true    | --      |
+
 ### Parameters
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
 ### Request Example
 
 ```typescript
-GET /api/trades/deposits
+GET /api/v1/users/deposits
+Headers:
+    DeWT: <DeWT>
 ```
 ## Response
 ### Response Parameters
@@ -518,8 +565,13 @@ GET /api/trades/deposits
 ## Request
 ### Request url
 ```typescript
-POST /api/trades/deposits
+POST /api/v1/users/deposits
 ```
+### Headers
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+| Dewt      | string  | Decentralized Web Token（DeWT) 是我們專為 TideBit-DeFi 設計的去中心化認證機制，為用戶登入時簽名的內容加上用戶簽名的結果進行 rlp 編碼  | true    | --      |
+
 ### body
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
@@ -527,7 +579,7 @@ POST /api/trades/deposits
 | txHash    | string  | transaction hash return from lunar | true | - |
 ### Request Example
 ```typescript=
-POST /api/trades/deposits
+POST /api/v1/users/deposits
 
 const body = {
     data: {
@@ -542,6 +594,9 @@ const body = {
     },
     txHash: "0x75cc63d3fbd0fbf8e6dbfa88885b7126a96fc2e983edb7b14eafbe9cc13b89e45"
 }
+
+Headers:
+    DeWT: <DeWT>
 ```
 ## Response
 ### Response Parameters
@@ -589,15 +644,22 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-GET /api/trades/withdraws
+GET /api/v1/users/withdraws
 ```
+### Headers
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+| Dewt      | string  | Decentralized Web Token（DeWT) 是我們專為 TideBit-DeFi 設計的去中心化認證機制，為用戶登入時簽名的內容加上用戶簽名的結果進行 rlp 編碼  | true    | --      |
+
 ### Parameters
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
 ### Request Example
 
 ```typescript
-GET /api/trades/withdraws
+GET /api/v1/users/withdraws
+Headers:
+    DeWT: <DeWT>
 ```
 ## Response
 ### Response Parameters
@@ -635,8 +697,13 @@ GET /api/trades/withdraws
 ## Request
 ### Request url
 ```typescript
-POST /api/trades/withdraws
+POST /api/v1/users/withdraws
 ```
+### Headers
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+| Dewt      | string  | Decentralized Web Token（DeWT) 是我們專為 TideBit-DeFi 設計的去中心化認證機制，為用戶登入時簽名的內容加上用戶簽名的結果進行 rlp 編碼  | true    | --      |
+
 ### body
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
@@ -645,7 +712,7 @@ POST /api/trades/withdraws
 
 ### Request Example
 ```typescript=
-POST /api/trades/withdraws
+POST /api/v1/users/withdraws
 
 const body = {
     data: {
@@ -660,6 +727,9 @@ const body = {
     },
     signature: "0x75cc63d3fbd0fbf8e6dbfa88885b7126a96fc2e983edb7b14eafbe9cc13b89e456ed84696b5d350ae40b35e8b51c8a262d6459082eb67a461c660b2435da82da1b"
 }
+
+Headers:
+    DeWT: <DeWT>
 ```
 ## Response
 ### Response Parameters
@@ -707,8 +777,13 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-PUT /trade/cfds/share/:id
+PUT /api/v1/cfds/share/:id
 ```
+### Headers
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+| Dewt      | string  | Decentralized Web Token（DeWT) 是我們專為 TideBit-DeFi 設計的去中心化認證機制，為用戶登入時簽名的內容加上用戶簽名的結果進行 rlp 編碼  | true    | --      |
+
 ### body
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
@@ -717,10 +792,12 @@ PUT /trade/cfds/share/:id
 
 ### Request Example
 ```typescript=
-PUT /trade/cfds/share/0x7b00fb9554119
+PUT /cfds/share/0x7b00fb9554119
 const body = {
     share: true,
     }
+Headers:
+    DeWT: <DeWT>
 ```
 ## Response
 ### Response Parameters
