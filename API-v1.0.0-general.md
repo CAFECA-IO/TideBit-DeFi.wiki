@@ -3,7 +3,7 @@
 ## Request
 ### Request url
 ```typescript
-GET /api/news
+GET /api/v1/news
 ```
 ### Parameters
 | name      | type    | description | required | default |
@@ -15,7 +15,7 @@ GET /api/news
 ### Request Example
 
 ```typescript
-GET /api/news?limit=50
+GET /api/v1/news?limit=50
 ```
 ## Response
 
@@ -63,7 +63,7 @@ GET /api/news?limit=50
 ## Request
 ### Request url
 ```typescript
-GET /api/news/[:id]
+GET /api/v1/news/[:id]
 ```
 ### Parameters
 | name      | type    | description | required | default |
@@ -73,7 +73,7 @@ GET /api/news/[:id]
 ### Request Example
 
 ```typescript
-GET /api/news/new20230317_001
+GET /api/v1/news/new20230317_001
 ```
 ## Response
 
@@ -119,7 +119,7 @@ GET /api/news/new20230317_001
 ## Request
 ### Request url
 ```typescript
-GET /api/courses
+GET /api/v1/courses
 ```
 ### Parameters
 | name      | type    | description | required | default |
@@ -131,7 +131,7 @@ GET /api/courses
 ### Request Example
 
 ```typescript
-GET /api/courses
+GET /api/v1/courses
 ```
 ## Response
 
@@ -189,7 +189,7 @@ GET /api/courses
 ## Request
 ### Request url
 ```typescript
-GET /api/courses/[:id]
+GET /api/v1/courses/[:id]
 ```
 ### Parameters
 | name      | type    | description | required | default |
@@ -199,7 +199,7 @@ GET /api/courses/[:id]
 ### Request Example
 
 ```typescript
-GET /api/courses/course20230317_001
+GET /api/v1/courses/course20230317_001
 ```
 ## Response
 
@@ -246,7 +246,7 @@ GET /api/courses/course20230317_001
 ## Request
 ### Request url
 ```typescript
-GET /api/notifications
+GET /api/v1/notifications
 ```
 ### Parameters
 | name      | type    | description | required | default |
@@ -257,7 +257,7 @@ GET /api/notifications
 
 ### Request Example
 ```typescript
-GET /api/notifications
+GET /api/v1/notifications
 ```
 ## Response
 
@@ -314,7 +314,7 @@ GET /api/notifications
 ## Request
 ### Request url
 ```typescript
-GET /api/notifications/[:id]
+GET /api/v1/notifications/[:id]
 ```
 ### Parameters
 | name      | type    | description | required | default |
@@ -323,7 +323,7 @@ GET /api/notifications/[:id]
 
 ### Request Example
 ```typescript
-GET /api/notifications/N20230317_001
+GET /api/v1/notifications/N20230317_001
 ```
 
 ## Response
@@ -379,7 +379,7 @@ GET /api/notifications/N20230317_001
 ## Request
 ### Request url
 ```typescript
-GET /api/faqs
+GET /api/v1/faqs
 ```
 ### Parameters
 | name      | type    | description | required | default |
@@ -389,7 +389,7 @@ GET /api/faqs
 
 ### Request Example
 ```typescript
-GET /api/faqs
+GET /api/v1/faqs
 ```
 ## Response
 
@@ -435,7 +435,7 @@ GET /api/faqs
 ## Request
 ### Request url
 ```typescript
-GET /api/faqs/[:id]
+GET /api/v1/faqs/[:id]
 ```
 ### Parameters
 | name      | type    | description | required | default |
@@ -445,7 +445,7 @@ GET /api/faqs/[:id]
 ### Request Example
 
 ```typescript
-GET /api/faqs/FAQ20230317_001
+GET /api/v1/faqs/FAQ20230317_001
 ```
 ## Response
 
@@ -489,7 +489,7 @@ GET /api/faqs/FAQ20230317_001
 ## Request
 ### Request url
 ```typescript
-POST /api/issues
+POST /api/v1/issues
 ```
 ### body
 | name      | type    | description | required | default |
@@ -498,7 +498,7 @@ POST /api/issues
 
 ### Request Example
 ```typescript
-POST /api/issues
+POST /api/v1/issues
 
 const issue = {
     date: "Fri Mar 17 2023 15:24:26 GMT+0800 (China Standard Time)",
@@ -553,7 +553,7 @@ const issue = {
 ## Request
 ### Request url
 ```typescript
-GET /api/jobs
+GET /api/v1/jobs
 ```
 ### Parameters
 | name      | type    | description | required | default |
@@ -565,7 +565,7 @@ GET /api/jobs
 ### Request Example
 
 ```typescript
-GET /api/jobs
+GET /api/v1/jobs
 ```
 ## Response
 
@@ -614,7 +614,7 @@ GET /api/jobs
 ## Request
 ### Request url
 ```typescript
-GET /api/jobs/[:id]
+GET /api/v1/jobs/[:id]
 ```
 ### Parameters
 | name      | type    | description | required | default |
@@ -623,7 +623,7 @@ GET /api/jobs/[:id]
 
 ### Request Example
 ```typescript
-GET /api/jobs/TBEJob20230317_001
+GET /api/v1/jobs/TBEJob20230317_001
 ```
 ## Response
 
@@ -670,7 +670,7 @@ GET /api/jobs/TBEJob20230317_001
 ## Request
 ### Request url
 ```typescript
-POST /api/jobs/[:id]
+POST /api/v1/jobs/[:id]
 ```
 ### Parameters
 | name      | type    | description | required | default |
@@ -683,7 +683,7 @@ POST /api/jobs/[:id]
 
 ### Request Example
 ```typescript
-POST /api/jobs/TBEJob20230317_001
+POST /api/v1/jobs/TBEJob20230317_001
 
 const body = {
     name: "Emily Liang",
