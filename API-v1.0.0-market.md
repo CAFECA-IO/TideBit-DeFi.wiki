@@ -4,7 +4,7 @@
 ## Request
 ### Request url
 ```typescript
-GET /api/market/tickers
+GET /api/v1/market/tickers
 ```
 ### Parameters
 | name      | type    | description | required | default |
@@ -15,7 +15,7 @@ GET /api/market/tickers
 ### Request Example
 list available tickers
 ```typescript
-GET /api/market/tickers?limit=50&timespan=1m
+GET /api/v1/market/tickers?limit=50&timespan=1m
 ```
 ## Response
 ### Response Parameters
@@ -96,13 +96,13 @@ GET /api/market/tickers?limit=50&timespan=1m
 ## Request
 ### Request url
 ```typescript=
-GET /api/market/deposit-currencies
+GET /api/v1/market/deposit-currencies
 ```
 
 ### Request Example
 list Deposit Cryptocurrencies
 ```typescript=
-GET /api/market/deposit-currencies
+GET /api/v1/market/deposit-currencies
 ```
 ## Response
 
@@ -153,12 +153,12 @@ GET /api/market/deposit-currencies
 ## Request
 ### Request url
 ```typescript=
-GET /api/market/withdraw-currencies
+GET /api/v1/market/withdraw-currencies
 ```
 ### Request Example
 list Withdraw Cryptocurrencies
 ```typescript=
-GET /api/market/withdraw-currencies
+GET /api/v1/market/withdraw-currencies
 ```
 ## Response
 
@@ -209,7 +209,7 @@ GET /api/market/withdraw-currencies
 ## Request
 ### Request url
 ```typescript
-GET /api/candlesticks/:instId
+GET /api/v1/candlesticks/:instId
 ```
 ### Parameters
 | name      | type    | description | required | default |
@@ -221,7 +221,7 @@ GET /api/candlesticks/:instId
 ### Request Example
 get Candlestick Data
 ```typescript
-GET /api/candlesticks/ETH-USDT&timespan=1d
+GET /api/v1/candlesticks/ETH-USDT&timespan=1d
 ```
 ## Response
 
@@ -298,7 +298,7 @@ GET /api/candlesticks/ETH-USDT&timespan=1d
 ## Request
 ### Request url
 ```typescript
-GET /api/market/quotaion
+GET /api/v1/market/quotation
 ```
 ### Parameters
 | name      | type    | description | required | default |
@@ -308,7 +308,7 @@ GET /api/market/quotaion
 ### Request Example
 
 ```typescript
-GET /api/market/quotaion?symbol=ETH
+GET /api/v1/market/quotation?symbol=ETH
 ```
 ## Response
 
@@ -355,7 +355,7 @@ GET /api/market/quotaion?symbol=ETH
 ## Request
 ### Request url
 ```typescript
-GET /api/market/tickerhistory
+GET /api/v1/market/tickerhistory
 ```
 ### Parameters
 | name      | type    | description | required | default |
@@ -367,7 +367,7 @@ GET /api/market/tickerhistory
 ### Request Example
 
 ```typescript
-GET /api/market/tickerhistory?symbol=ETH&timespan=1m&limit=50
+GET /api/v1/market/tickerhistory?symbol=ETH&timespan=1m&limit=50
 ```
 ## Response
 
@@ -448,7 +448,7 @@ GET /api/market/tickerhistory?symbol=ETH&timespan=1m&limit=50
 ## Request
 ### Request url
 ```typescript
-GET /api/market/stopfeepercentage
+GET /api/v1/market/stopfeepercentage
 ```
 ### Parameters
 | name      | type    | description | required | default |
@@ -457,7 +457,7 @@ GET /api/market/stopfeepercentage
 ### Request Example
 
 ```typescript
-GET /api/market/stopfeepercentage
+GET /api/v1/market/stopfeepercentage
 ```
 ## Response
 
