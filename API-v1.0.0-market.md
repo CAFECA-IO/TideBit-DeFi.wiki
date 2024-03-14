@@ -141,14 +141,32 @@ GET /api/v1/market/tickers?instId=ETH-USDT&timeSpan=1m&begin=1710382500&end=1710
 }
 ```
 
-- 失敗的回傳
+#### 失敗的回傳
+> `limit`, `begin`, `end` 輸入數字以外的type會有以下錯誤提示
+```
+/api/v1/market/tickers?begin=aaa&limit=aaa&end=aaa
+```
+
 ```json
 {
-    "powerby": "TideBit-DeFi api 1.0.0",
-    "success": false,
-    "code":  "09000000",
-    "message": "bad input parameterr",
-    "payload": {}
+    "statusCode": 400,
+    "message": [
+        "begin must be a number conforming to the specified constraints",
+        "end must be a number conforming to the specified constraints",
+        "limit must be a number conforming to the specified constraints"
+    ],
+    "error": "Bad Request"
+}
+```
+
+>`timestamp`沒有使用開放的間距會提供特殊錯誤提示
+```json
+{
+    "statusCode": 400,
+    "message": [
+        "timeSpan must be one of the following values: 1s, 15s, 30s, 1m, 3m, 5m, 15m, 30m, 1h, 4h, 12h, 1d"
+    ],
+    "error": "Bad Request"
 }
 ```
 
