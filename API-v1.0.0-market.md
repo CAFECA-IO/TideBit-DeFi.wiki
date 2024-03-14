@@ -370,7 +370,7 @@ GET /api/v1/candlesticks/ETH-USDT?timeSpan=5m&end=1710404888999&begin=1710404088
         ]
     }
 }
-
+```
 ```
 /api/v1/candlesticks/ETH-USDT?timeSpan=5m&end=1710404888999&begin=1710404088000&limit=2
 ```
