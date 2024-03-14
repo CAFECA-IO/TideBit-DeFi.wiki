@@ -7,15 +7,18 @@
 GET /api/v1/market/tickers
 ```
 ### Parameters
-| name      | type    | description | required | default |
-| --------  | ------- | ----------- | -------- | ------- |
-| timespan  | string  | current support timespan: 1m/3m/5m/15m/30m/1H/4H/12H/1D | false | 1m |
-| limit     | integer | maximum length of ticker linegraph data array. maximum: 50, minimum: 0. | false | 50 |
+| name      |   type    | description | required | default |
+| --------  | --------- | ----------- | -------- | ------- |
+| instId    |   string  | If an instId is provided in the query, the system will return ticker data for that specific instId. If no instId is specified, ticker data for all instIds will be returned. | false | undefined |
+| begin     | timestamp | API will return tickers which was after this timestamp | false | 0 (1970/1/1 0:0:0) |
+| end.      | timestamp | API will return tickers which was before this timestamp | false | Infinity |
+| timespan  |   string  | current support timespan: 1m/3m/5m/15m/30m/1H/4H/12H/1D | false | 1m |
+| limit     |  integer  | maximum length of ticker linegraph data array. maximum: Infinity, minimum: 0. | false | 50 |
 
 ### Request Example
 list available tickers
 ```typescript
-GET /api/v1/market/tickers?limit=50&timespan=1m
+GET /api/v1/market/tickers?instId=ETH-USDT&timeSpan=1m&begin=0&end={{$timestamp}}&limit=10
 ```
 ## Response
 ### Response Parameters
