@@ -342,7 +342,8 @@ GET /api/v1/candlesticks/ETH-USDT?timeSpan=5m&end=1710404888999&begin=1710404088
 # 沒有 timeSpan
 /api/v2/candlesticks/ETH-USDT?begin=1710404088000&end=1710404888999&limit=2
 
-# 使用未開放的timeSpam
+# 使用未開放的timeSpam (目前只開放到5m)
+/api/v2/candlesticks/ETH-USDT?timeSpan=1s&begin=1710404088000&end=1710404888999&limit=2
 ```
 
 ```json
