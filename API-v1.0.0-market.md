@@ -296,14 +296,20 @@ GET /api/v1/candlesticks/:instId
 ### Parameters
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
-| symbol    | string  | ticker id || instId  | true     | null |
-| timespan  | string  | current support timespan: 5m/15m/30m/1H/4H/12H/1D | true | null |
-| limit     | integer | maximum length of candlestick data. maximum: 300, minimum: 0 | false | 300 |
+| instId    | string  | certain instId to be search   | true | null |
+
+### Query
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+| timeSpan  | string  | current support timespan: 5m/15m/30m/1H/4H/12H/1D | true | undefined |
+| limit     | integer | maximum length of candlestick data. maximum: 300, minimum: 0 | false | undefined |
+| begin     | timestamp | API will return tickers which was after this timestamp, timestamp is in millisecond form | false | undefined |
+| end.      | timestamp | API will return tickers which was before this timestamp, timestamp is in millisecond form | false | undefined |
 
 ### Request Example
 get Candlestick Data
 ```typescript
-GET /api/v1/candlesticks/ETH-USDT?timeSpan=1d
+GET /api/v1/candlesticks/ETH-USDT?timeSpan=5m&end=1710404888999&begin=1710404088000&limit=2
 ```
 ## Response
 
@@ -311,14 +317,16 @@ GET /api/v1/candlesticks/ETH-USDT?timeSpan=1d
 
 | name     | type      | description |
 | -------- | --------- | ----------- |
-| powerby  | string    | TideBit-DeFi api 1.0.0 |
-| success  | boolean   | request 成功或失敗 |
 | code     | string    | response code |
-| message  | string    | description of response data |
-| payload  | (ICandlestick \| null| response data |
+| success  | boolean   | request 成功或失敗 |
+| data     | (ICandlestick \| null| response data |
 
 ### Response Example
 - 成功的回傳
+```
+/api/v1/candlesticks/ETH-USDT?timeSpan=5m
+```
+
 ```json
 {
     "code": "00000000",
@@ -327,51 +335,110 @@ GET /api/v1/candlesticks/ETH-USDT?timeSpan=1d
         "instId": "ETH-USDT",
         "candlesticks": [
             {
-                "x": "2023-04-07T10:05:00.000Z",
+                "x": "2024-03-14T08:05:00.000Z",
                 "y": {
-                    "open": 1855.35,
-                    "high": 1880.18,
-                    "low": 0,
-                    "close": 1870.44,
-                    "volume": 56074.10007700016,
-                    "value": 104575982.48994844
+                    "open": 3963.31,
+                    "high": 3968.74,
+                    "low": 3962.69,
+                    "close": 3967.01,
+                    "volume": 238.4359870000067,
+                    "value": 945886.1192452789
                 }
             },
             {
-                "x": "2023-04-08T10:05:00.000Z",
+                "x": "2024-03-14T08:10:00.000Z",
                 "y": {
-                    "open": 0,
-                    "high": 1871.54,
-                    "low": 0,
-                    "close": 1836.51,
-                    "volume": 64863.01099600003,
-                    "value": 119659869.81917264
+                    "open": 3967.01,
+                    "high": 3971.95,
+                    "low": 3967.01,
+                    "close": 3967.13,
+                    "volume": 206.8799730000038,
+                    "value": 821228.3147943503
                 }
             },
-            ...,
             {
-                "x": "2023-07-06T10:05:00.000Z",
+                "x": "2024-03-14T08:15:00.000Z",
                 "y": {
-                    "open": 1941.22,
-                    "high": 1944.8,
-                    "low": 1825.2,
-                    "close": 1858.79,
-                    "volume": 114528.65478099999,
-                    "value": 214828559.64721274
+                    "open": 3967.18,
+                    "high": 3969.21,
+                    "low": 3965.99,
+                    "close": 3967.25,
+                    "volume": 133.08830300000483,
+                    "value": 528059.9313094511
+                }
+            }
+        ]
+    }
+}
+
+```
+/api/v1/candlesticks/ETH-USDT?timeSpan=5m&end=1710404888999&begin=1710404088000&limit=2
+```
+
+```json
+{
+    "code": "00000000",
+    "success": true,
+    "data": {
+        "instId": "ETH-USDT",
+        "candlesticks": [
+            {
+                "x": "2024-03-14T08:20:00.000Z",
+                "y": {
+                    "open": 3967.35,
+                    "high": 3976.18,
+                    "low": 3967,
+                    "close": 3973.6,
+                    "volume": 318.6946490000002,
+                    "value": 1265914.1086076566
+                }
+            },
+            {
+                "x": "2024-03-14T08:25:00.000Z",
+                "y": {
+                    "open": 3973.6,
+                    "high": 3980.16,
+                    "low": 3971.69,
+                    "close": 3979.14,
+                    "volume": 781.0167269999897,
+                    "value": 3105226.043263105
                 }
             }
         ]
     }
 }
 ```
-- 失敗的回傳
+```
+#### 失敗的回傳
+> `limit`, `begin`, `end` 輸入數字以外的type會有以下錯誤提示
+```
+/api/v1/market/tickers?begin=aaa&limit=aaa&end=aaa
+```
+
 ```json
 {
-    "powerby": "TideBit-DeFi api 1.0.0",
-    "success": false,
-    "code":  "09000000",
-    "message": "bad input parameterr",
-    "payload": null
+    "statusCode": 400,
+    "message": [
+        "begin must be a number conforming to the specified constraints",
+        "end must be a number conforming to the specified constraints",
+        "limit must be a number conforming to the specified constraints"
+    ],
+    "error": "Bad Request"
+}
+```
+
+>`timestamp`沒有使用開放的間距會提供特殊錯誤提示
+```
+/api/v1/market/tickers?timeSpan=1ma
+```
+
+```json
+{
+    "statusCode": 400,
+    "message": [
+        "timeSpan must be one of the following values: 1s, 15s, 30s, 1m, 3m, 5m, 15m, 30m, 1h, 4h, 12h, 1d"
+    ],
+    "error": "Bad Request"
 }
 ```
 
