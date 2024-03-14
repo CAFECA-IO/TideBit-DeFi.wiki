@@ -10,8 +10,8 @@ GET /api/v1/market/tickers
 | name      |   type    | description | required | default |
 | --------  | --------- | ----------- | -------- | ------- |
 | instId    |   string  | If an instId is provided in the query, the system will return ticker data for that specific instId. If no instId is specified, ticker data for all instIds will be returned. | false | undefined |
-| begin     | timestamp | API will return tickers which was after this timestamp | false | 0 (1970/1/1 0:0:0) |
-| end.      | timestamp | API will return tickers which was before this timestamp | false | Infinity |
+| begin     | timestamp | API will return tickers which was after this timestamp, timestamp present  by second is recommended, if timestamp isprecent by millisecond, it will be floor down to second | false | 0 (1970/1/1 0:0:0) |
+| end.      | timestamp | API will return tickers which was before this timestamp, timestamp present  by second is recommended, if timestamp isprecent by millisecond, it will be floor down to second | false | Infinity |
 | timespan  |   string  | current support timespan: 1m/3m/5m/15m/30m/1H/4H/12H/1D | false | 1m |
 | limit     |  integer  | maximum length of ticker linegraph data array. maximum: Infinity, minimum: 0. | false | 50 |
 
