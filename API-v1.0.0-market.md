@@ -32,7 +32,7 @@ GET /api/v1/market/tickers?instId=ETH-USDT&timeSpan=1m&begin=1710382500&end=1710
 | payload  | (ITickerData)[] \| null| response data |
 ### Response Example
 #### 成功的回傳
-> 如果不填入`instId`
+> 如果不填入`instId` (或是填入系統不存在的 `instId`) 都會回傳全部`instId`種類的ticker 
 ```
 /api/v1/market/tickers
 ```
