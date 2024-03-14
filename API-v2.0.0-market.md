@@ -322,7 +322,7 @@ GET /api/v1/candlesticks/ETH-USDT?timeSpan=5m&end=1710404888999&begin=1710404088
 #### 失敗的回傳
 > `limit`, `begin`, `end` 輸入數字以外的type會有以下錯誤提示
 ```
-/api/v2/market/tickers?instId=ETH-USDT&timeSpan=1s&begin=1710388201&end=1710388301
+/api/v2/candlesticks/ETH-USDT?timeSpan=1d&begin=aaa&end=aaa&limit=aaa
 ```
 
 ```json
@@ -337,16 +337,19 @@ GET /api/v1/candlesticks/ETH-USDT?timeSpan=5m&end=1710404888999&begin=1710404088
 }
 ```
 
->`timestamp`沒有使用開放的間距會提供特殊錯誤提示
+>`timestamp`沒有使用開放的間距或是未提供會提供特殊錯誤提示
 ```
-/api/v2/market/tickers?timeSpan=1ma
+# 沒有 timeSpan
+/api/v2/candlesticks/ETH-USDT?begin=1710404088000&end=1710404888999&limit=2
+
+# 使用未開放的timeSpam
 ```
 
 ```json
 {
     "statusCode": 400,
     "message": [
-        "timeSpan must be one of the following values: 1s, 15s, 30s, 1m, 3m, 5m, 15m, 30m, 1h, 4h, 12h, 1d"
+        "timeSpan must be one of the following values: 5m, 15m, 30m, 1h, 4h, 12h, 1d"
     ],
     "error": "Bad Request"
 }
