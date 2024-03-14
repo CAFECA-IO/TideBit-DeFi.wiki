@@ -25,11 +25,9 @@ GET /api/v1/market/tickers?instId=ETH-USDT&timeSpan=1m&begin=1710382500&end=1710
 
 | name     | type      | description |
 | -------- | --------- | ----------- |
-| powerby  | string    | TideBit-DeFi api 1.0.0 |
 | success  | boolean   | request 成功或失敗 |
 | code     | string    | response code |
-| message  | string    | description of response data |
-| payload  | (ITickerData)[] \| null| response data |
+| data  | (ITickerData)[] \| null| response data |
 ### Response Example
 #### 成功的回傳
 > 如果不填入`instId` (或是填入系統不存在的 `instId`) 都會回傳全部`instId`種類的ticker 
