@@ -99,6 +99,48 @@ GET /api/v1/market/tickers?instId=ETH-USDT&timeSpan=1m&begin=1710382500&end=1710
     ]
 }
 ```
+
+> 如果填入 `instId`
+```
+/api/{{tbd_api_version}}/market/tickers?instId=ETH-USDT&timeSpan=1m&begin=1710383000&limit=10&end=1710383143
+```
+
+```json
+{
+    "success": true,
+    "code": "00000000",
+    "data": [
+        {
+            "instId": "ETH-USDT",
+            "currency": "ETH",
+            "name": "Ethereum",
+            "tokenImg": "/asset_icon/eth.svg",
+            "whitePaperLink": "https://ethereum.org/en/whitepaper/",
+            "websiteLink": "https://ethereum.org",
+            "publishTime": "2015-07-30",
+            "publishAmount": 115000000,
+            "decimal": 18,
+            "rank": 2,
+            "baseUnit": "ETH",
+            "quoteUnit": "USDT",
+            "price": "3996.7",
+            "priceChange": "-23.32",
+            "upOrDown": "DOWN",
+            "fluctuating": "-0.5832311657117222",
+            "tradingVolume": "139024.583546",
+            "star": false,
+            "starred": false,
+            "lineGraphProps": {
+                "dataArray": [
+                    3991.5,
+                    3991.6
+                ]
+            }
+        }
+    ]
+}
+```
+
 - 失敗的回傳
 ```json
 {
