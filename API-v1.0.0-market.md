@@ -305,7 +305,7 @@ GET /api/v1/candlesticks/:instId
 ### Request Example
 get Candlestick Data
 ```typescript
-GET /api/v1/candlesticks/ETH-USDT&timespan=1d
+GET /api/v1/candlesticks/ETH-USDT?timeSpan=1d
 ```
 ## Response
 
