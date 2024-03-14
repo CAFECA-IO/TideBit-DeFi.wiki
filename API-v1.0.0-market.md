@@ -18,7 +18,7 @@ GET /api/v1/market/tickers
 ### Request Example
 list available tickers
 ```typescript
-GET /api/v1/market/tickers?instId=ETH-USDT&timeSpan=1m&begin=0&end={{$timestamp}}&limit=10
+GET /api/v1/market/tickers?instId=ETH-USDT&timeSpan=1m&begin=1710382500&end=1710382598&limit=10
 ```
 ## Response
 ### Response Parameters
@@ -31,54 +31,71 @@ GET /api/v1/market/tickers?instId=ETH-USDT&timeSpan=1m&begin=0&end={{$timestamp}
 | message  | string    | description of response data |
 | payload  | (ITickerData)[] \| null| response data |
 ### Response Example
-- 成功的回傳
+#### 成功的回傳
+> 如果不填入`instId`
+```
+/api/v1/market/tickers
+```
+
 ```json
 {
-    "powerby": "TideBit-DeFi api 1.0.0",
     "success": true,
-    "code":  "00000000",
-    "message": "list available tickers",
-    "payload": [
+    "code": "00000000",
+    "data": [
         {
+            "instId": "ETH-USDT",
             "currency": "ETH",
-            "chain": "1",
+            "name": "Ethereum",
+            "tokenImg": "/asset_icon/eth.svg",
+            "whitePaperLink": "https://ethereum.org/en/whitepaper/",
+            "websiteLink": "https://ethereum.org",
+            "publishTime": "2015-07-30",
+            "publishAmount": 115000000,
+            "decimal": 18,
+            "rank": 2,
+            "baseUnit": "ETH",
+            "quoteUnit": "USDT",
+            "price": "3986.45",
+            "priceChange": "-30.27",
+            "upOrDown": "DOWN",
+            "fluctuating": "-0.7593222039659342",
+            "tradingVolume": "138977.919068",
             "star": false,
             "starred": false,
-            "price": 1620.74,
-            "priceChange": 71.52,
-            "fluctuating": 4.46,
-            "tradingVolume": 281819.863048,
-            "tokenImg": "/elements/group_2371.svg",
-            "upOrDown": "UP",
             "lineGraphProps": {
-              "dataArray": [
-                1620.74,
-                1620.67,
-                1544.09,
-                1589.73,
-                1575.12,
-                1578.42,
-                1611.41,
-                1584.61,
-                1588.98,
-                1575.46
-              ],
-            "strokeColor": [
-                "#17BF88",
-                "#E86D6D",
-                "#E86D6D",
-                "#17BF88",
-                "#E86D6D",
-                "#17BF88",
-                "#17BF88",
-                "#E86D6D",
-                "#17BF88",
-                "#E86D6D"
-                ],
-            "lineGraphWidth": "170",
-            "lineGraphWidthMobile": "140"
+                "dataArray": [
+                    3986.87,
+                    3986.45
+                ]
             }
         },
+        {
+            "instId": "BTC-USDT",
+            "currency": "BTC",
+            "name": "Bitcoin",
+            "tokenImg": "/asset_icon/btc.svg",
+            "whitePaperLink": "https://bitcoin.org/bitcoin.pdf",
+            "websiteLink": "https://bitcoin.org",
+            "publishTime": "2009-01-09",
+            "publishAmount": 21000000,
+            "decimal": 8,
+            "rank": 1,
+            "baseUnit": "BTC",
+            "quoteUnit": "USDT",
+            "price": "72840",
+            "priceChange": "810",
+            "upOrDown": "UP",
+            "fluctuating": "1.1120263591433279",
+            "tradingVolume": "11913.80880601",
+            "star": false,
+            "starred": false,
+            "lineGraphProps": {
+                "dataArray": [
+                    72849.4,
+                    72840.1
+                ]
+            }
+        }
     ]
 }
 ```
