@@ -27,10 +27,10 @@ GET /api/v1/market/tickers?instId=ETH-USDT&timeSpan=1m&begin=1710382500&end=1710
 | -------- | --------- | ----------- |
 | success  | boolean   | request 成功或失敗 |
 | code     | string    | response code |
-| data  | ITickerData[]| response data |
+| data  | 如下所示]| response data |
 
->Data
-```json
+> Data
+```
 {
   "beginTimestamp": timestamp(單位為秒),
   "ticker" :ITickerData[]
@@ -40,7 +40,7 @@ GET /api/v1/market/tickers?instId=ETH-USDT&timeSpan=1m&begin=1710382500&end=1710
 #### 成功的回傳
 > 如果不填入`instId` (或是填入系統不存在的 `instId`) 都會回傳全部`instId`種類的ticker 
 ```
-/api/v1/market/tickers
+/api/v2/market/tickers
 ```
 
 ```json
@@ -126,7 +126,7 @@ GET /api/v1/market/tickers?instId=ETH-USDT&timeSpan=1m&begin=1710382500&end=1710
 
 > 如果填入 `instId`
 ```
-/api/{{tbd_api_version}}/market/tickers?instId=ETH-USDT&timeSpan=1m&begin=1710383000&limit=10&end=1710383143
+/api/v2/market/tickers?instId=ETH-USDT&timeSpan=1m&begin=1710383000&limit=10&end=1710383143
 ```
 
 ```json
@@ -168,7 +168,7 @@ GET /api/v1/market/tickers?instId=ETH-USDT&timeSpan=1m&begin=1710382500&end=1710
 #### 失敗的回傳
 > `limit`, `begin`, `end` 輸入數字以外的type會有以下錯誤提示
 ```
-/api/v1/market/tickers?begin=aaa&limit=aaa&end=aaa
+/api/v2/market/tickers?instId=ETH-USDT&timeSpan=1s&begin=1710388201&end=1710388301
 ```
 
 ```json
@@ -185,7 +185,7 @@ GET /api/v1/market/tickers?instId=ETH-USDT&timeSpan=1m&begin=1710382500&end=1710
 
 >`timestamp`沒有使用開放的間距會提供特殊錯誤提示
 ```
-/api/v1/market/tickers?timeSpan=1ma
+/api/v2/market/tickers?timeSpan=1ma
 ```
 
 ```json
