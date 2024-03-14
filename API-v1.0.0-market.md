@@ -160,6 +160,10 @@ GET /api/v1/market/tickers?instId=ETH-USDT&timeSpan=1m&begin=1710382500&end=1710
 ```
 
 >`timestamp`沒有使用開放的間距會提供特殊錯誤提示
+```
+/api/v1/market/tickers?timeSpan=1ma
+```
+
 ```json
 {
     "statusCode": 400,
