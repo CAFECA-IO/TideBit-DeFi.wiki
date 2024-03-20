@@ -11,18 +11,17 @@ GET /api/v1/cfds
 | Dewt      | string  | Decentralized Web Token（DeWT) 是我們專為 TideBit-DeFi 設計的去中心化認證機制，為用戶登入時簽名的內容加上用戶簽名的結果進行 rlp 編碼  | true    | --      |
 
 ### Parameters
-| name      | type    | description | required | default |
-| --------  | ------- | ----------- | -------- | ------- |
-| instId    | string  | select CFDs that belongs to instId, return all if not provided | false | -- |
-| state     | string  | order state, state can be OPENING、CLOSED、FREEZED, if state is undefined will return all state of cfd trades | false  | -- |
-| typeOfPosition | string  | order type, type can be BUY, SELL, if type is undefined will return all type of cfd trades | false  | -- |
-| begin     | string | Format: YYYY-MM-DD, Return CFDs after Begin Day(Include Begin Day), Return all CFD if not provided | false | -- |
-| end.      | string | Format: YYYY-MM-DD, Return CFDs after End Day(Exclude End Day), Return all CFD if not provided | false | -- |
-| limit     | integer | maximum length of cfds. maximum: 50, minimum: 0. | false | 50 |
-| ticker    | string  | ticker id, if ticker is undefined will return all tickers' cfd trades  | false  | --  |
-| status    | string  | order status, status can be PROCESSING、SUCCESS、CANCELDED、FAILED, if state is undefined will return all status of cfd trades  | false  | --  |
-false  | --  |
-| limit     | integer | maximum length of cfds. maximum: 50, minimum: 0. | false | 50 |
+
+| Name | Type | Description | Required | Default |
+| --- | --- | --- | --- | --- |
+| instId | String | Filters CFDs (Contracts for Difference) belonging to a specific instId. Returns all CFDs if not provided. | No | -- |
+| state | String | The state of the CFD trade. Can be OPENING, CLOSED, or FREEZED. Returns trades of all states if undefined. | No | -- |
+| typeOfPosition | String | The type of order, can be BUY or SELL. Returns all types of CFD trades if undefined. | No | -- |
+| begin | String | Format: `YYYY-MM-DD`. Returns CFDs starting from the specified Begin Day (inclusive). Returns all CFDs if not provided. | No | -- |
+| end | String | Format: `YYYY-MM-DD`. Returns CFDs up to the specified End Day (exclusive). Returns all CFDs if not provided. | No | -- |
+| limit | Integer | The number of CFDs to return per page. Must be a positive integer if provided. | No | 20 |
+| page | Integer | The page number of CFDs to return, used for offset calculation. Must be a positive integer if provided. | No | 1 |
+| asc | String | If `'true'`, CFDs are sorted by creation time in ascending order. | No | -- |
 
 
 ### Request Example
