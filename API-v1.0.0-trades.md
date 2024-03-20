@@ -15,8 +15,9 @@ GET /api/v1/cfds
 | --------  | ------- | ----------- | -------- | ------- |
 | instId    | string  | select CFDs that belongs to instId, return all if not provided | false | -- |
 | state     | string  | order state, state can be OPENING、CLOSED、FREEZED, if state is undefined will return all state of cfd trades | false  | -- |
-| typeOfPosition | string  | order type, tyoe can be BUY, SELL, iftype is undefined will return all type of cfd trades | false  | -- |
-| begin     | string | maximum length of cfds. maximum: 50, minimum: 0. | false | 50 |
+| typeOfPosition | string  | order type, type can be BUY, SELL, if type is undefined will return all type of cfd trades | false  | -- |
+| begin     | string | Format: YYYY-MM-DD, Return CFDs after Begin Day(Include Begin Day), Return all CFD if not provided | false | -- |
+| end.      | string | Format: YYYY-MM-DD, Return CFDs after End Day(Exclude End Day), Return all CFD if not provided | false | -- |
 | limit     | integer | maximum length of cfds. maximum: 50, minimum: 0. | false | 50 |
 | ticker    | string  | ticker id, if ticker is undefined will return all tickers' cfd trades  | false  | --  |
 | status    | string  | order status, status can be PROCESSING、SUCCESS、CANCELDED、FAILED, if state is undefined will return all status of cfd trades  | false  | --  |
