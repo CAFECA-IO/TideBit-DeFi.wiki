@@ -13,15 +13,20 @@ GET /api/v1/cfds
 ### Parameters
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
+| instId    | string  | select CFDs that belongs to instId, return all if not provided | false | -- |
+| state     | string  | order state, state can be OPENING、CLOSED、FREEZED, if state is undefined will return all state of cfd trades | false  | -- |
+| typeOfPosition | string  | order type, tyoe can be BUY, SELL, iftype is undefined will return all type of cfd trades | false  | -- |
+| begin     | string | maximum length of cfds. maximum: 50, minimum: 0. | false | 50 |
+| limit     | integer | maximum length of cfds. maximum: 50, minimum: 0. | false | 50 |
 | ticker    | string  | ticker id, if ticker is undefined will return all tickers' cfd trades  | false  | --  |
 | status    | string  | order status, status can be PROCESSING、SUCCESS、CANCELDED、FAILED, if state is undefined will return all status of cfd trades  | false  | --  |
-| state     | string  | order state, state can be OPENING、CLOSED、FREEZED, if state is undefined will return all state of cfd trades   | false  | --  |
+false  | --  |
 | limit     | integer | maximum length of cfds. maximum: 50, minimum: 0. | false | 50 |
 
 
 ### Request Example
 ```typescript
-GET /api/v1/cfds?limit=100
+GET /api/v1/cfds?instId=ETH-USDT&state=OPENING&typeOfPosition=SELL&begin=2024-01-23&end=2024-02-12&limit=1&page=2&asc=false
 Headers:
     DeWT: <DeWT>
 ```
