@@ -30,16 +30,15 @@ GET /api/v1/cfds?instId=ETH-USDT&state=OPENING&typeOfPosition=SELL&begin=2024-01
 Headers:
     DeWT: <DeWT>
 ```
+
 ## Response
 ### Response Parameters
 
 | name     | type      | description |
 | -------- | --------- | ----------- |
-| powerby  | string    | TideBit-DeFi api 1.0.0 |
 | success  | boolean   | request 成功或失敗 |
 | code     | string    | response code |
-| message  | string    | description of response data |
-| payload  | IAcceptedCFDOrder[] \| null| response data |
+| data  | IAcceptedCFDOrder[] \| null| response data |
 
 ### Response Example
 - 成功的回傳
