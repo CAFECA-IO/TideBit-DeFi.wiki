@@ -83,15 +83,107 @@ Headers:
 }
 ```
 - 失敗的回傳
-```json=
+> 未提供DeWT
+```json
 {
-    "powerby": "TideBit-DeFi api 1.0.0",
     "success": false,
-    "code":  "09000000",
-    "message": "bad input parameterr",
-    "payload": null
+    "code": "40430003",
+    "message": "did not receive deWT. ",
+    "reason": "ERROR_MESSAGE.DEWT_IS_NOT_LEGIT",
+    "data": null
 }
 ```
+> instId 輸入 string, 只會檢查是不是string, 因此除非填空值不會回傳錯誤
+```
+/api/v1/cfds?instId=ETH-USDT
+```
+
+> state 只能接受"OPENING, CLOSED, FREEZED"
+
+```
+/api/v1/cfds?state=SAD
+```
+
+```json
+{
+    "statusCode": 400,
+    "message": [
+        "state must be one of the following values: OPENING, CLOSED, FREEZED"
+    ],
+    "error": "Bad Request"
+}
+```
+
+> typeOfPosition 只能接受"SELL, BUY"
+```
+/api/v1/cfds?typeOfPosition=SELL
+```
+
+```json
+{
+    "statusCode": 400,
+    "message": [
+        "typeOfPosition must be one of the following values: BUY, SELL"
+    ],
+    "error": "Bad Request"
+}
+```
+> begin, end 格式是 `YYYY-MM-DD`，輸入錯誤回傳如下
+```
+/api/v1/cfds?begin=sad&end=happy
+```
+
+```json
+{
+    "statusCode": 400,
+    "message": [
+        "maximal allowed date for begin is Wed Mar 20 2024 06:37:01 GMT+0000 (Coordinated Universal Time)",
+        "begin must be a Date instance",
+        "maximal allowed date for end is Wed Mar 20 2024 06:37:01 GMT+0000 (Coordinated Universal Time)",
+        "end must be a Date instance"
+    ],
+    "error": "Bad Request"
+}
+```
+
+> page 和 limit 需要是正整數，輸入錯誤回傳如下
+
+```
+/api/v1/cfds?page=sad&limit=happy
+```
+
+```json
+{
+    "statusCode": 400,
+    "message": [
+        "limit must be a positive number",
+        "limit must be a number conforming to the specified constraints",
+        "page must be a positive number",
+        "page must be a number conforming to the specified constraints"
+    ],
+    "error": "Bad Request"
+}
+```
+
+
+
+> asc 只可以填`true` or `false`, default 是 false
+```
+/api/v1/cfds?asc=SAD
+```
+
+```json
+
+{
+    "statusCode": 400,
+    "message": [
+        "asc must be one of the following values: true, false"
+    ],
+    "error": "Bad Request"
+}
+
+```
+
 # getCFDTrade
 - description:  get user cfd trade by id
 ## Request
