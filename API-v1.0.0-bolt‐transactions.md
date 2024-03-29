@@ -158,3 +158,21 @@ GET /api/v1/bolt-transactions/history?begin=1701612407&end=1711622407&orderType=
     "data": null
 }
 ```
+
+- begin, end, limit, page輸入非數字
+```
+GET /api/v1/bolt-transactions/history?begin=1701612407a&end=1711622407a&limit=1a&page=1a
+```
+
+```json
+{
+    "statusCode": 400,
+    "message": [
+        "begin must be a positive number",
+        "end must be a positive number",
+        "limit must be a positive number",
+        "page must be a positive number"
+    ],
+    "error": "Bad Request"
+}
+```
