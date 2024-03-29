@@ -147,3 +147,14 @@ GET /api/v1/bolt-transactions/history?begin=1701612407&end=1711622407&orderType=
 ```
 
 > 失敗的回傳
+
+- Header沒有加上 `deWT`
+```json
+{
+    "success": false,
+    "code": "40430003",
+    "message": "did not receive deWT. ",
+    "reason": "ERROR_MESSAGE.DEWT_IS_NOT_LEGIT",
+    "data": null
+}
+```
