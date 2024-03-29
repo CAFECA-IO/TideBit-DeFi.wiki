@@ -7,6 +7,12 @@
 GET /api/v1/bolt-transactions/history
 ```
 
+### Headers
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+| Dewt      | string  | Decentralized Web Token（DeWT) 是我們專為 TideBit-DeFi 設計的去中心化認證機制，為用戶登入時簽名的內容加上用戶簽名的結果進行 rlp 編碼  | true    | --      |
+
+### Parameter
 | name      |   type    | description | required | default |
 | --------  | --------- | ----------- | -------- | ------- |
 | orderType |   string  | bolt-transactions Type，orderType must be one of the following values: "CFD",  "DEPOSIT", "WITHDRAW", "SPOT"， return all types if not provided| false | undefined |
@@ -31,6 +37,7 @@ GET /api/v1/bolt-transactions/history?orderType=CFD&begin=1701612407&end=1711622
 
 ### Response Example
 
+> 成功的回傳
 ```
 GET /api/v1/bolt-transactions/history?begin=1701612407&end=1711622407&orderType=CFD&limit=1&page=1&asc=true
 ```
@@ -138,3 +145,5 @@ GET /api/v1/bolt-transactions/history?begin=1701612407&end=1711622407&orderType=
 }
 
 ```
+
+> 失敗的回傳
