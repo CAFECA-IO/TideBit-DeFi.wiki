@@ -158,7 +158,21 @@ GET /api/v1/bolt-transactions/history?begin=1701612407&end=1711622407&orderType=
     "data": null
 }
 ```
+- orderType 輸入 `"CFD"`,  `"DEPOSIT"`, `"WITHDRAW"`, `"SPOT"` 以外的值
 
+```
+GET /api/v1/bolt-transactions/history?orderType=aaa
+```
+
+```json
+{
+    "statusCode": 400,
+    "message": [
+        "orderType must be one of the following values:\"CFD\",  \"DEPOSIT\", \"WITHDRAW\", \"SPOT\""
+    ],
+    "error": "Bad Request"
+}
+```
 - begin, end, limit, page輸入非數字
 ```
 GET /api/v1/bolt-transactions/history?begin=1701612407a&end=1711622407a&limit=1a&page=1a
@@ -177,18 +191,4 @@ GET /api/v1/bolt-transactions/history?begin=1701612407a&end=1711622407a&limit=1a
 }
 ```
 
-- orderType 輸入 "CFD",  "DEPOSIT", "WITHDRAW", "SPOT" 以外的值
 
-```
-GET /api/v1/bolt-transactions/history?orderType=aaa
-```
-
-```json
-{
-    "statusCode": 400,
-    "message": [
-        "orderType must be one of the following values:\"CFD\",  \"DEPOSIT\", \"WITHDRAW\", \"SPOT\""
-    ],
-    "error": "Bad Request"
-}
-```
