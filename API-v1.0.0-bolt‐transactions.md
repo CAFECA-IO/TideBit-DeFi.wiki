@@ -176,3 +176,15 @@ GET /api/v1/bolt-transactions/history?begin=1701612407a&end=1711622407a&limit=1a
     "error": "Bad Request"
 }
 ```
+
+- orderType 輸入 "CFD",  "DEPOSIT", "WITHDRAW", "SPOT" 以外的值
+
+```json
+{
+    "statusCode": 400,
+    "message": [
+        "orderType must be one of the following values:\"CFD\",  \"DEPOSIT\", \"WITHDRAW\", \"SPOT\""
+    ],
+    "error": "Bad Request"
+}
+```
